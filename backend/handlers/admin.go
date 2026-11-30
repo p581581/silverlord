@@ -371,17 +371,6 @@ func GetShipFees(c echo.Context) error {
 	})
 }
 
-// GET /api/v1/bank-info
-func GetBankInfo(c echo.Context) error {
-	var cfg models.SystemConfig
-	database.DB.ID(1).Get(&cfg)
-	return c.JSON(http.StatusOK, echo.Map{
-		"bank_name":         cfg.BankName,
-		"bank_account":      cfg.BankAccount,
-		"bank_account_name": cfg.BankAccountName,
-	})
-}
-
 // GET /api/v1/site-config（公開）
 func GetSiteConfig(c echo.Context) error {
 	var cfg models.SystemConfig
