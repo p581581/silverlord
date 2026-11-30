@@ -204,16 +204,9 @@ var orderConfirmTpl = template.Must(template.New("order").Funcs(template.FuncMap
     color: #a89060;
     margin-bottom: 12px;
   }
-  .bank-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 5px 0;
-    font-size: 14px;
-    border-bottom: 1px solid #ede9e2;
-  }
-  .bank-row:last-child { border-bottom: none; }
-  .bank-key { color: #888; }
-  .bank-val { font-weight: 600; color: #1a1a2e; letter-spacing: 0.04em; }
+  .bank-details th { text-align: left; font-weight: normal; color: #666; }
+  .bank-details td { font-weight: 600; color: #1a1a2e; }
+  .bank-details th, .bank-details td { padding: 7px 0; }
 
   /* CTA Button */
   .cta-wrap { text-align: center; margin-bottom: 32px; }
@@ -310,20 +303,15 @@ var orderConfirmTpl = template.Must(template.New("order").Funcs(template.FuncMap
     <div class="bank-block">
       <div class="bank-title">匯款資訊</div>
       {{if .HasBankDetails}}
-      <div class="bank-row">
-        <span class="bank-key">銀行</span>
-        <span class="bank-val">{{.BankName}}</span>
-      </div>
-      {{if .BankAccountName}}
-      <div class="bank-row">
-        <span class="bank-key">戶名</span>
-        <span class="bank-val">{{.BankAccountName}}</span>
-      </div>
-      {{end}}
-      <div class="bank-row">
-        <span class="bank-key">帳號</span>
-        <span class="bank-val">{{.BankAccount}}</span>
-      </div>
+      <table class="bank-details" width="100%" aria-label="匯款資訊">
+        <tbody>
+          <tr><th scope="row">收款銀行</th><td align="right">{{.BankName}}</td></tr>
+          {{if .BankAccountName}}
+          <tr><th scope="row">收款戶名</th><td align="right">{{.BankAccountName}}</td></tr>
+          {{end}}
+          <tr><th scope="row">匯款帳號</th><td align="right" dir="ltr" style="white-space:nowrap;font-family:monospace">{{.BankAccount}}</td></tr>
+        </tbody>
+      </table>
       {{else}}
       <p>請先來信 <a href="mailto:service@silverlord.com.tw">service@silverlord.com.tw</a>，附上訂單編號，向客服確認收款帳號後再匯款。</p>
       {{end}}
