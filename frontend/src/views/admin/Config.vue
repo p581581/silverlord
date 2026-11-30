@@ -39,7 +39,7 @@
           :label="t('admin.save')"
           icon="pi pi-save"
           :loading="saving"
-          @click="saveConfig" />
+          @click="saveTelegram" />
         <Button
           :label="t('admin.testTelegram')"
           icon="pi pi-send"
@@ -71,7 +71,7 @@
         :label="t('admin.save')"
         icon="pi pi-save"
         :loading="saving"
-        @click="saveConfig" />
+        @click="saveBank" />
     </div>
 
     <!-- Banner 上傳 -->
@@ -138,7 +138,7 @@
         :label="t('admin.save')"
         icon="pi pi-save"
         :loading="saving"
-        @click="saveConfig"
+        @click="saveBanner"
       />
 
       <!-- 裁切 Dialog -->
@@ -228,21 +228,32 @@ onMounted(async () => {
   } catch { }
 })
 
-async function saveConfig() {
+function saveTelegram() {
+  return saveConfig({
+    tg_bot_token: form.value.tg_bot_token,
+    tg_chat_ids: chatIds.value.map(id => id.trim()).filter(Boolean).join(','),
+  })
+}
+
+function saveBank() {
+  return saveConfig({
+    bank_name: form.value.bank_name,
+    bank_account_name: form.value.bank_account_name,
+    bank_account: form.value.bank_account,
+  })
+}
+
+function saveBanner() {
+  return saveConfig({
+    banner_url: form.value.banner_url,
+    banner_custom_url: form.value.banner_custom_url,
+  })
+}
+
+async function saveConfig(fields: Partial<typeof form.value>) {
   saving.value = true
-  form.value.tg_chat_ids = chatIds.value.filter(id => id.trim() !== '').join(',')
   try {
-    const { data: current } = await api.get('/api/admin/config')
-    await api.put('/api/admin/config', {
-      ...current,
-      tg_bot_token: form.value.tg_bot_token,
-      tg_chat_ids: form.value.tg_chat_ids,
-      bank_name: form.value.bank_name,
-      bank_account: form.value.bank_account,
-      bank_account_name: form.value.bank_account_name,
-      banner_url: form.value.banner_url,
-      banner_custom_url: form.value.banner_custom_url,
-    })
+    await api.put('/api/admin/config', fields)
     toast.add({ severity: 'success', summary: t('admin.save'), detail: 'OK', life: 2000 })
   } catch (err: any) {
     toast.add({ severity: 'error', summary: 'Error', detail: err.userMessage, life: 3000 })
@@ -281,7 +292,7 @@ async function confirmBannerCrop() {
         headers: { 'Content-Type': 'multipart/form-data' },
       })
       form.value.banner_url = res.data.url
-      await saveConfig()
+      await saveBanner()
       bannerCropVisible.value = false
       bannerCropUploading.value = false
     }, 'image/jpeg', 0.92)
@@ -293,7 +304,7 @@ async function confirmBannerCrop() {
 
 async function removeBanner() {
   form.value.banner_url = ''
-  await saveConfig()
+  await saveBanner()
 }
 
 async function testTelegram() {

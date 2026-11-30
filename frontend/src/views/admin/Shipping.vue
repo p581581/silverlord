@@ -105,14 +105,7 @@ onMounted(async () => {
 async function save() {
   saving.value = true
   try {
-    // 只更新運費欄位，先讀取完整 config 再合併儲存
-    const res = await api.get('/api/admin/config')
-    await api.put('/api/admin/config', {
-      ...res.data,
-      ship_fee_mail: form.value.ship_fee_mail,
-      ship_fee_711: form.value.ship_fee_711,
-      ship_fee_pickup: form.value.ship_fee_pickup,
-    })
+    await api.put('/api/admin/config', form.value)
     toast.add({ severity: 'success', summary: t('admin.save'), detail: 'OK', life: 2000 })
   } catch (err: any) {
     toast.add({ severity: 'error', summary: 'Error', detail: err.userMessage, life: 3000 })

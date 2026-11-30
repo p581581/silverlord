@@ -66,7 +66,9 @@ func Checkout(appCfg *config.Config) echo.HandlerFunc {
 		}
 
 		var dbCfg models.SystemConfig
-		database.DB.ID(1).Get(&dbCfg)
+		if found, err := database.DB.ID(1).Get(&dbCfg); err != nil || !found {
+			return errInternal(c, "could not read order settings")
+		}
 
 		sess := database.DB.NewSession()
 		defer sess.Close()
@@ -221,7 +223,9 @@ func ResendEmail(appCfg *config.Config) echo.HandlerFunc {
 		var items []models.OrderItem
 		database.DB.Where("order_id = ?", order.Id).Find(&items)
 		var dbCfg models.SystemConfig
-		database.DB.ID(1).Get(&dbCfg)
+		if found, err := database.DB.ID(1).Get(&dbCfg); err != nil || !found {
+			return errInternal(c, "could not read order settings")
+		}
 		go func() {
 			paymentURL := ""
 			if appCfg.SiteURL != "" {
