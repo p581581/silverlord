@@ -354,8 +354,7 @@ function refreshCart() {
   border-radius: 1rem;
   padding: 1.75rem;
   position: sticky;
-  top: calc(36px + 72px + 1rem);
-  /* ticker + navbar + gap */
+  top: calc(var(--storefront-header-height) + 1rem);
 }
 
 .summary-title {

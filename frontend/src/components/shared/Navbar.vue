@@ -1,5 +1,5 @@
 <template>
-  <div class="nav-wrapper">
+  <header class="nav-wrapper">
     <!-- 即時報價 Ticker -->
     <div class="ticker-bar">
       <div class="ticker-inner">
@@ -20,40 +20,37 @@
       </div>
     </div>
 
-    <!-- 主導覽列 -->
-    <nav class="navbar">
-      <RouterLink to="/" class="navbar-brand">
-        <img src="@/assets/img/logo.png" alt="Silver Lord" class="brand-logo" />
-        <span class="brand-text">SILVER LORD</span>
+    <RouterLink to="/" class="navbar-brand">
+      <img src="@/assets/img/logo.png" alt="" class="brand-logo" />
+      <span class="brand-text">SILVER LORD</span>
+    </RouterLink>
+
+    <nav class="navbar-links">
+      <RouterLink to="/" class="nav-link nav-hide-xs" :class="{ active: route.path === '/' }">
+        {{ t('nav.products') }}
+      </RouterLink>
+      <RouterLink to="/order-query" class="nav-link nav-hide-xs" :class="{ active: route.path === '/order-query' }">
+        {{ t('orderQuery.title') }}
       </RouterLink>
 
-      <!-- 桌面導覽 -->
-      <div class="navbar-links">
-        <RouterLink to="/" class="nav-link nav-hide-xs" :class="{ active: route.path === '/' }">
-          {{ t('nav.products') }}
-        </RouterLink>
-        <RouterLink to="/order-query" class="nav-link nav-hide-xs" :class="{ active: route.path === '/order-query' }">
-          {{ t('orderQuery.title') }}
-        </RouterLink>
+      <RouterLink to="/cart" class="cart-btn" :aria-label="t('nav.cart')">
+        <i class="pi pi-shopping-cart" />
+        <span v-if="cartCount > 0" class="cart-badge">{{ cartCount }}</span>
+      </RouterLink>
 
-        <RouterLink to="/cart" class="cart-btn">
-          <i class="pi pi-shopping-cart" />
-          <span v-if="cartCount > 0" class="cart-badge">{{ cartCount }}</span>
-        </RouterLink>
+      <Select
+        v-model="currentLocale"
+        :options="localeOptions"
+        option-label="label"
+        option-value="value"
+        class="language-select locale-select nav-hide-xs"
+        overlay-class="language-options"
+        aria-label="語言 / Language"
+        @change="onLocaleChange" />
 
-        <Select
-          v-model="currentLocale"
-          :options="localeOptions"
-          option-label="label"
-          option-value="value"
-          class="locale-select nav-hide-xs"
-          @change="onLocaleChange" />
-
-        <!-- 漢堡按鈕：xs 才顯示 -->
-        <button class="hamburger" aria-label="選單" @click="drawerOpen = true">
-          <i class="pi pi-bars" />
-        </button>
-      </div>
+      <button class="hamburger" aria-label="選單" @click="drawerOpen = true">
+        <i class="pi pi-bars" />
+      </button>
     </nav>
 
     <!-- Drawer -->
@@ -87,11 +84,13 @@
       <div class="drawer-footer">
         <div class="drawer-label">語言 / Language</div>
         <Select v-model="currentLocale" :options="localeOptions" option-label="label" option-value="value"
-          class="w-full"
+          class="language-select drawer-language"
+          overlay-class="language-options"
+          aria-label="語言 / Language"
           @change="onLocaleChange" />
       </div>
     </Drawer>
-  </div>
+  </header>
 </template>
 
 <script setup lang="ts">
@@ -137,30 +136,36 @@ onMounted(() => {
 
 <style scoped>
 .nav-wrapper {
+  box-sizing: border-box;
   position: sticky;
   top: 0;
   z-index: 100;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: "quotes brand links";
+  align-items: center;
+  gap: 0 0.75rem;
+  min-height: var(--storefront-header-height);
+  padding: 0 clamp(0.75rem, 1.4vw, 1.5rem);
+  background: #0f172a;
 }
 
 /* ── Ticker ── */
 .ticker-bar {
-  background: #020617;
+  grid-area: quotes;
+  min-width: 0;
   color: #94a3b8;
   font-size: 0.72rem;
   font-family: 'Courier New', monospace;
   letter-spacing: 0.02em;
-  padding: 0.4rem 0;
   overflow: hidden;
 }
 
 .ticker-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
   display: flex;
   align-items: center;
-  gap: 1rem;
-  flex-wrap: nowrap;
+  gap: clamp(0.4rem, 0.72vw, 0.85rem);
+  white-space: nowrap;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -208,26 +213,19 @@ onMounted(() => {
 }
 
 /* ── Navbar ── */
-.navbar {
-  background: #0f172a;
-  height: 72px;
-  display: flex;
-  align-items: center;
-  padding: 0 1.5rem;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
 .navbar-brand {
+  grid-area: brand;
+  justify-self: center;
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  margin-right: auto;
+  white-space: nowrap;
   color: #f1f5f9;
   text-decoration: none;
 }
 
 .brand-logo {
-  height: 2rem;
+  height: 1.65rem;
   width: auto;
   filter: brightness(0) invert(1);
   opacity: 0.85;
@@ -238,11 +236,13 @@ onMounted(() => {
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  line-height: 1.8;
+  line-height: 1.15;
   color: #f1f5f9;
 }
 
 .navbar-links {
+  grid-area: links;
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -319,16 +319,23 @@ onMounted(() => {
 }
 
 .locale-select {
-  width: 120px;
-  margin-left: 0.5rem;
+  width: 5.75rem;
+  margin-left: 0.25rem;
 }
 
-.locale-select :deep(.p-select) {
-  --p-select-background: rgba(255, 255, 255, 0.07);
-  --p-select-border-color: rgba(255, 255, 255, 0.12);
-  --p-select-hover-border-color: rgba(255, 255, 255, 0.25);
-  --p-select-color: #94a3b8;
-  --p-select-dropdown-color: #64748b;
+.drawer-language {
+  width: 100%;
+}
+
+.language-select.p-select {
+  --p-select-background: transparent;
+  --p-select-border-color: transparent;
+  --p-select-hover-border-color: #475569;
+  --p-select-focus-border-color: #94a3b8;
+  --p-select-color: #e2e8f0;
+  --p-select-dropdown-color: #94a3b8;
+  --p-select-dropdown-width: 1.5rem;
+  --p-select-shadow: none;
   font-size: 0.85rem;
 }
 
@@ -437,9 +444,17 @@ onMounted(() => {
 }
 
 /* ── RWD ── */
-@media (max-width: 640px) {
-  .ticker-live-text {
-    display: none;
+@media (max-width: 60rem) {
+  .nav-wrapper {
+    grid-template-areas: "quotes quotes quotes" ". brand links";
+    grid-template-rows: 1.5rem 3rem;
+    gap: 0;
+    padding: 0 0.5rem;
+  }
+
+  .ticker-bar {
+    justify-self: center;
+    max-width: 100%;
   }
 
   .nav-hide-xs {
@@ -451,13 +466,51 @@ onMounted(() => {
   }
 
   .brand-text {
-    font-size: 1.05rem;
+    font-size: 1.18rem;
   }
+
+  .brand-logo {
+    height: 1.45rem;
+  }
+
+  .navbar-links {
+    gap: 0;
+  }
+
+  .cart-btn, .hamburger {
+    width: 2.25rem;
+    margin: 0;
+  }
+}
+
+@media (max-width: 22rem) {
+  .ticker-live-text { display: none; }
+  .navbar-brand { gap: 0.35rem; }
+  .brand-text { font-size: 1rem; }
 }
 </style>
 
 <!-- Drawer 深色主題覆寫（non-scoped） -->
 <style>
+body:has(.nav-wrapper) {
+  margin: 0;
+  --storefront-header-height: 3rem;
+}
+
+@media (max-width: 60rem) {
+  body:has(.nav-wrapper) {
+    --storefront-header-height: 4.5rem;
+  }
+}
+
+.language-options.p-select-overlay {
+  --p-select-overlay-background: #0f172a;
+  --p-select-option-selected-background: #1e293b;
+  --p-select-option-selected-focus-background: #334155;
+  --p-select-option-selected-color: #f1f5f9;
+  --p-select-option-selected-focus-color: #fff;
+}
+
 .nav-drawer .p-drawer-header {
   background: #0f172a;
   border-bottom: 1px solid #1e293b;
