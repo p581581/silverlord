@@ -25,12 +25,15 @@
       <span class="brand-text">SILVER LORD</span>
     </RouterLink>
 
-    <nav class="navbar-links">
+    <nav class="navbar-links" :lang="locale">
       <RouterLink to="/" class="nav-link nav-hide-xs" :class="{ active: route.path === '/' }">
         {{ t('nav.products') }}
       </RouterLink>
       <RouterLink to="/order-query" class="nav-link nav-hide-xs" :class="{ active: route.path === '/order-query' }">
         {{ t('orderQuery.title') }}
+      </RouterLink>
+      <RouterLink to="/payment" class="nav-link nav-hide-xs" exact-active-class="active">
+        {{ t('payment.title') }}
       </RouterLink>
 
       <RouterLink to="/cart" class="cart-btn" :aria-label="t('nav.cart')">
@@ -72,6 +75,10 @@
           @click="drawerOpen = false">
           <i class="pi pi-search" />
           {{ t('orderQuery.title') }}
+        </RouterLink>
+        <RouterLink to="/payment" class="drawer-link" exact-active-class="active" @click="drawerOpen = false">
+          <i class="pi pi-credit-card" aria-hidden="true" />
+          {{ t('payment.title') }}
         </RouterLink>
         <RouterLink to="/cart" class="drawer-link" :class="{ active: route.path === '/cart' }"
           @click="drawerOpen = false">
@@ -444,6 +451,22 @@ onMounted(() => {
 }
 
 /* ── RWD ── */
+@media (60rem < width <= 80rem) {
+  .navbar-links { gap: 0; }
+  .nav-link { padding-inline: 0.3rem; }
+  .nav-link.active::after { inset-inline: 0.3rem; }
+  .cart-btn { margin: 0; }
+}
+
+@media (60rem < width <= 70rem) {
+  .navbar-links:lang(en) .nav-link {
+    width: min-content;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.15;
+  }
+}
+
 @media (max-width: 60rem) {
   .nav-wrapper {
     grid-template-areas: "quotes quotes quotes" ". brand links";
