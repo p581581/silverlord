@@ -219,27 +219,30 @@ onUnmounted(() => {
   .hero-title {
     font-size: 2rem;
   }
-
-  .hero-cta {
-    font-size: 0.85rem;
-    padding: 0.6rem 1.75rem;
-  }
 }
 
 .hero-cta {
-  min-height: 44px;
+  position: relative;
+  min-height: 32px;
   line-height: 1.25;
   font-family: 'Playfair Display', Georgia, serif;
   background: transparent;
   color: #f5f0e8;
   border: 1px solid rgba(200, 191, 168, 0.6);
-  padding: 0.8rem 2.5rem;
+  padding: 0.35rem 1rem;
   border-radius: 2px;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.15em;
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+/* Keep the compact outline easy to tap. */
+.hero-cta::after {
+  content: '';
+  position: absolute;
+  inset: -7px -1px;
 }
 
 .hero-cta:hover {
