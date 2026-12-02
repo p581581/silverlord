@@ -235,7 +235,7 @@ onUnmounted(() => {
   background: transparent;
   color: #f5f0e8;
   border: 1px solid transparent;
-  padding: 0.35rem 1rem;
+  padding: 0.25rem 1rem 0.45rem;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.15em;
