@@ -7,7 +7,12 @@
       <div class="hero-overlay" />
       <div class="hero-content">
         <h1 class="hero-title" lang="en">Master True Wealth</h1>
-        <button class="hero-cta" lang="en" @click="scrollToProducts">explore</button>
+        <button class="hero-cta" lang="en" @click="scrollToProducts">
+          <svg class="hero-cta-frame" viewBox="0 0 102 32" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M4.5 .5 H97.5 L101.5 4.5 V27.5 L97.5 31.5 H4.5 L.5 27.5 V4.5 Z" vector-effect="non-scaling-stroke" />
+          </svg>
+          explore
+        </button>
       </div>
     </section>
 
@@ -223,19 +228,32 @@ onUnmounted(() => {
 
 .hero-cta {
   position: relative;
+  isolation: isolate;
   min-height: 32px;
   line-height: 1.25;
   font-family: 'Playfair Display', Georgia, serif;
   background: transparent;
   color: #f5f0e8;
-  border: 1px solid rgba(200, 191, 168, 0.6);
+  border: 1px solid transparent;
   padding: 0.35rem 1rem;
-  border-radius: 2px;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.15em;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  transition: color 0.2s;
+}
+
+.hero-cta-frame {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  z-index: -1;
+  pointer-events: none;
+  fill: transparent;
+  stroke: rgba(200, 191, 168, 0.6);
+  transition: fill 0.2s, stroke 0.2s;
 }
 
 /* Keep the compact outline easy to tap. */
@@ -246,9 +264,12 @@ onUnmounted(() => {
 }
 
 .hero-cta:hover {
-  background: rgba(200, 191, 168, 0.15);
-  border-color: #c8bfa8;
   color: #fff;
+}
+
+.hero-cta:hover .hero-cta-frame {
+  fill: rgba(200, 191, 168, 0.15);
+  stroke: #c8bfa8;
 }
 
 /* ── About ── */
