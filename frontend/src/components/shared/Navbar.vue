@@ -26,9 +26,6 @@
     </RouterLink>
 
     <nav class="navbar-links" :lang="locale">
-      <RouterLink to="/" class="nav-link nav-hide-xs" :class="{ active: route.path === '/' }">
-        {{ t('nav.products') }}
-      </RouterLink>
       <RouterLink to="/order-query" class="nav-link nav-hide-xs" :class="{ active: route.path === '/order-query' }">
         {{ t('orderQuery.title') }}
       </RouterLink>
