@@ -6,8 +6,8 @@
     <section class="hero" :style="heroBgStyle">
       <div class="hero-overlay" />
       <div class="hero-content">
-        <h1 class="hero-title" lang="zh-TW">掌握真實財富</h1>
-        <button class="hero-cta" lang="zh-TW" @click="scrollToProducts">選購</button>
+        <h1 class="hero-title" lang="en">Master True Wealth</h1>
+        <button class="hero-cta" lang="en" @click="scrollToProducts">explore</button>
       </div>
     </section>
 
@@ -225,7 +225,6 @@ onUnmounted(() => {
   position: relative;
   -webkit-appearance: none;
   appearance: none;
-  min-width: 6.375rem;
   min-height: 32px;
   line-height: 1.25;
   font-family: 'Playfair Display', Georgia, serif;
