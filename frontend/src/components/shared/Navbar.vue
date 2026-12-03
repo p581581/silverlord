@@ -510,6 +510,11 @@ onMounted(() => {
   }
 }
 
+@media (max-width: 640px) {
+  .ticker-live-text, .ticker-val { -webkit-text-stroke: 0.032em currentColor; }
+  .brand-text { -webkit-text-stroke: 0.013em currentColor; }
+}
+
 @media (max-width: 22rem) {
   .ticker-live-text { display: none; }
   .navbar-brand { gap: 0.35rem; }

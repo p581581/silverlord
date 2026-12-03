@@ -292,6 +292,17 @@ function addToCart() {
 .countdown-bar { margin-top: auto; }
 .countdown-progress { height: 3px !important; }
 
+@media (max-width: 640px) {
+  .product-name, .price-value {
+    -webkit-text-stroke: 0.034em currentColor;
+  }
+  .product-desc, .product-meta, .price-label, .type-badge, .add-btn,
+  .product-card :deep(.qty-input) {
+    -webkit-text-stroke: 0.03em currentColor;
+  }
+  .product-card :deep(.pi) { -webkit-text-stroke: 0; }
+}
+
 @media (max-width: 640px), (pointer: coarse) and (max-width: 60rem) and (max-height: 32rem) {
   .product-card {
     box-sizing: border-box;
