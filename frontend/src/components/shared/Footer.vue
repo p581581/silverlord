@@ -24,16 +24,6 @@
           </ul>
         </div>
 
-        <!-- 匯款資訊 -->
-        <div class="footer-col">
-          <h3 class="footer-heading">
-            <i class="pi pi-credit-card" /> 匯款資訊
-          </h3>
-          <div class="bank-card">
-            <span class="bank-notice">下單後將於訂單郵件提供</span>
-          </div>
-        </div>
-
         <!-- 訂購須知 -->
         <div class="footer-col">
           <h3 class="footer-heading">
@@ -134,46 +124,6 @@ const year = new Date().getFullYear()
 .muted {
   color: #475569;
   font-size: 0.8rem;
-}
-
-/* 匯款 */
-.bank-card {
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 10px;
-  padding: 1rem;
-  font-size: 0.83rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.bank-row {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.bank-label {
-  color: #64748b;
-  width: 4.5rem;
-  flex-shrink: 0;
-}
-
-.bank-notice {
-  color: #94a3b8;
-  font-size: 0.85rem;
-  line-height: 1.6;
-}
-
-.bank-account {
-  font-family: 'Courier New', monospace;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #f1f5f9;
-  letter-spacing: 0.08em;
-  border-top: 1px solid #334155;
-  padding-top: 0.6rem;
-  margin-top: 0.25rem;
 }
 
 /* 須知 */

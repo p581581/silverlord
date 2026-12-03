@@ -6,13 +6,13 @@
     <section class="hero" :style="heroBgStyle">
       <div class="hero-overlay" />
       <div class="hero-content">
-        <p class="hero-sub">您的專屬實體白銀金庫</p>
-        <h1 class="hero-title">SILVER LORD</h1>
-        <div class="hero-divider" />
-        <p class="hero-desc">
-          我們提供國際認證、最高純度的白銀實體投資產品。<br />透明報價、安全交易，是您避險保值與財富傳承的最佳選擇。
-        </p>
-        <button class="hero-cta" @click="scrollToProducts">選購白銀</button>
+        <h1 class="hero-title" lang="en">Master True Wealth</h1>
+        <button class="hero-cta" lang="en" @click="scrollToProducts">
+          <svg class="hero-cta-frame" viewBox="0 0 102 32" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M4.5 .5 H97.5 L101.5 4.5 V27.5 L97.5 31.5 H4.5 L.5 27.5 V4.5 Z" vector-effect="non-scaling-stroke" />
+          </svg>
+          explore
+        </button>
       </div>
     </section>
 
@@ -179,54 +179,31 @@ onUnmounted(() => {
 .hero-content {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  text-align: center;
   max-width: 1280px;
   margin: 0 auto;
   padding: 5.5rem 1.5rem;
   width: 100%;
 }
 
-.hero-sub {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-style: italic;
-  color: #c8bfa8;
-  font-size: 1.5rem;
-  letter-spacing: 0.04em;
-  margin-bottom: 1rem;
-}
-
 .hero-title {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(2.8rem, 6.5vw, 4.5rem);
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.012em;
+  line-height: 1.14;
+  text-wrap: balance;
   color: #f5f0e8;
-  margin-bottom: 1.4rem;
-  margin-top: 0;
-}
-
-.hero-divider {
-  width: 3rem;
-  height: 1px;
-  background: linear-gradient(to right, #c8bfa8, transparent);
-  margin-bottom: 1.4rem;
-}
-
-.hero-desc {
-  font-family: 'EB Garamond', Georgia, serif;
-  color: #a89f8c;
-  font-size: 1.15rem;
-  line-height: 1.9;
-  max-width: 520px;
-  margin-bottom: 2.25rem;
+  margin: 0;
 }
 
 @media (max-width: 640px) {
   .page {
     --section-pad: 3rem;
-  }
-
-  .hero-desc>br {
-    display: none;
   }
 }
 
@@ -236,56 +213,63 @@ onUnmounted(() => {
   }
 
   .hero {
-    /* ticker ≈ 32px + navbar 72px = 104px */
     min-height: 0;
-    height: calc(100dvh - 104px);
+    height: calc(100dvh - var(--storefront-header-height));
   }
 
-  .hero-sub {
-    font-size: 1.15rem;
-    margin-bottom: 0.5rem;
+  .hero-content {
+    gap: 1.5rem;
   }
 
   .hero-title {
     font-size: 2rem;
-    white-space: nowrap;
-    margin-bottom: 0.75rem;
-  }
-
-  .hero-divider {
-    margin-bottom: 0.75rem;
-  }
-
-  .hero-desc {
-    font-size: 1.05rem;
-    line-height: 1.7;
-    margin-bottom: 1.25rem;
-  }
-
-  .hero-cta {
-    font-size: 0.85rem;
-    padding: 0.6rem 1.75rem;
   }
 }
 
 .hero-cta {
+  position: relative;
+  isolation: isolate;
+  min-height: 32px;
+  line-height: 1.25;
   font-family: 'Playfair Display', Georgia, serif;
   background: transparent;
   color: #f5f0e8;
-  border: 1px solid rgba(200, 191, 168, 0.6);
-  padding: 0.8rem 2.5rem;
-  border-radius: 2px;
+  border: 1px solid transparent;
+  padding: 0.25rem 1rem 0.45rem;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.15em;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  transition: color 0.2s;
+}
+
+.hero-cta-frame {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  z-index: -1;
+  pointer-events: none;
+  fill: transparent;
+  stroke: rgba(200, 191, 168, 0.6);
+  transition: fill 0.2s, stroke 0.2s;
+}
+
+/* Keep the compact outline easy to tap. */
+.hero-cta::after {
+  content: '';
+  position: absolute;
+  inset: -7px -1px;
 }
 
 .hero-cta:hover {
-  background: rgba(200, 191, 168, 0.15);
-  border-color: #c8bfa8;
   color: #fff;
+}
+
+.hero-cta:hover .hero-cta-frame {
+  fill: rgba(200, 191, 168, 0.15);
+  stroke: #c8bfa8;
 }
 
 /* ── About ── */
@@ -378,6 +362,7 @@ onUnmounted(() => {
 
 /* ── Products ── */
 .products-section {
+  scroll-margin-top: var(--storefront-header-height);
   padding: var(--section-pad) 0;
   flex: 1;
 }

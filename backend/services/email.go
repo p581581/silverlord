@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"html/template"
+	"strings"
 
 	"silverlord/backend/config"
 	"silverlord/backend/models"
@@ -20,6 +21,10 @@ type OrderEmailData struct {
 	BankName         string
 	BankAccount      string
 	BankAccountName  string
+}
+
+func (d OrderEmailData) HasBankDetails() bool {
+	return strings.TrimSpace(d.BankName) != "" && strings.TrimSpace(d.BankAccount) != ""
 }
 
 var orderConfirmTpl = template.Must(template.New("order").Funcs(template.FuncMap{
@@ -199,16 +204,9 @@ var orderConfirmTpl = template.Must(template.New("order").Funcs(template.FuncMap
     color: #a89060;
     margin-bottom: 12px;
   }
-  .bank-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 5px 0;
-    font-size: 14px;
-    border-bottom: 1px solid #ede9e2;
-  }
-  .bank-row:last-child { border-bottom: none; }
-  .bank-key { color: #888; }
-  .bank-val { font-weight: 600; color: #1a1a2e; letter-spacing: 0.04em; }
+  .bank-details th { text-align: left; font-weight: normal; color: #666; }
+  .bank-details td { font-weight: 600; color: #1a1a2e; }
+  .bank-details th, .bank-details td { padding: 7px 0; }
 
   /* CTA Button */
   .cta-wrap { text-align: center; margin-bottom: 32px; }
@@ -259,7 +257,7 @@ var orderConfirmTpl = template.Must(template.New("order").Funcs(template.FuncMap
   <div class="body">
     <p class="greeting">
       感謝您的訂購。<br>
-      您的訂單已成立，請於 <strong>48 小時內</strong>完成匯款，以利我們盡速為您處理出貨事宜。
+      您的訂單已成立。{{if .HasBankDetails}}請於 <strong>48 小時內</strong>完成匯款，以利我們盡速為您處理出貨事宜。{{end}}
     </p>
 
     <div class="order-block">
@@ -302,30 +300,24 @@ var orderConfirmTpl = template.Must(template.New("order").Funcs(template.FuncMap
       <span class="total-amount">NT$ {{.TotalLockedPrice}}</span>
     </div>
 
-    {{if or .BankName .BankAccount .BankAccountName}}
     <div class="bank-block">
       <div class="bank-title">匯款資訊</div>
-      {{if .BankName}}
-      <div class="bank-row">
-        <span class="bank-key">銀行</span>
-        <span class="bank-val">{{.BankName}}</span>
-      </div>
-      {{end}}
-      {{if .BankAccountName}}
-      <div class="bank-row">
-        <span class="bank-key">戶名</span>
-        <span class="bank-val">{{.BankAccountName}}</span>
-      </div>
-      {{end}}
-      {{if .BankAccount}}
-      <div class="bank-row">
-        <span class="bank-key">帳號</span>
-        <span class="bank-val">{{.BankAccount}}</span>
-      </div>
+      {{if .HasBankDetails}}
+      <table class="bank-details" width="100%" aria-label="匯款資訊">
+        <tbody>
+          <tr><th scope="row">收款銀行</th><td align="right">{{.BankName}}</td></tr>
+          {{if .BankAccountName}}
+          <tr><th scope="row">收款戶名</th><td align="right">{{.BankAccountName}}</td></tr>
+          {{end}}
+          <tr><th scope="row">匯款帳號</th><td align="right" dir="ltr" style="white-space:nowrap;font-family:monospace">{{.BankAccount}}</td></tr>
+        </tbody>
+      </table>
+      {{else}}
+      <p>請先來信 <a href="mailto:service@silverlord.com.tw">service@silverlord.com.tw</a>，附上訂單編號，向客服確認收款帳號後再匯款。</p>
       {{end}}
     </div>
-    {{end}}
 
+    {{if .HasBankDetails}}
     {{if .PaymentURL}}
     <div class="cta-wrap">
       <a href="{{.PaymentURL}}" class="cta-btn">完成匯款後，點此回報</a>
@@ -333,9 +325,10 @@ var orderConfirmTpl = template.Must(template.New("order").Funcs(template.FuncMap
     {{end}}
 
     <div class="hint">
-      匯款完成後，請點擊上方按鈕（或前往網站「匯款回報」頁面），輸入匯款末五碼通知我們。<br>
+      匯款完成後，請{{if .PaymentURL}}點擊上方按鈕或{{end}}前往網站「匯款回報」頁面，輸入匯款末五碼通知我們。<br>
       確認入帳後將盡速安排出貨，如有任何問題歡迎與我們聯繫。
     </div>
+    {{end}}
   </div>
 
   <div class="footer">

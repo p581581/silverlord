@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"encoding/json"
 	"net/http"
 	"strconv"
 	"time"
@@ -370,17 +371,6 @@ func GetShipFees(c echo.Context) error {
 	})
 }
 
-// GET /api/v1/bank-info
-func GetBankInfo(c echo.Context) error {
-	var cfg models.SystemConfig
-	database.DB.ID(1).Get(&cfg)
-	return c.JSON(http.StatusOK, echo.Map{
-		"bank_name":         cfg.BankName,
-		"bank_account":      cfg.BankAccount,
-		"bank_account_name": cfg.BankAccountName,
-	})
-}
-
 // GET /api/v1/site-config（公開）
 func GetSiteConfig(c echo.Context) error {
 	var cfg models.SystemConfig
@@ -394,19 +384,57 @@ func GetSiteConfig(c echo.Context) error {
 // GET /api/admin/config
 func AdminGetConfig(c echo.Context) error {
 	var cfg models.SystemConfig
-	database.DB.ID(1).Get(&cfg)
+	if found, err := database.DB.ID(1).Get(&cfg); err != nil || !found {
+		return errInternal(c, "could not read system settings")
+	}
 	return c.JSON(http.StatusOK, cfg)
 }
 
 // PUT /api/admin/config
 func AdminUpdateConfig(c echo.Context) error {
-	var cfg models.SystemConfig
-	if err := c.Bind(&cfg); err != nil {
+	var fields map[string]json.RawMessage
+	if err := c.Bind(&fields); err != nil {
 		return errBadRequest(c, ErrInternal, err.Error())
 	}
-	cfg.Id = 1
-	database.DB.ID(1).AllCols().Update(&cfg)
-	return c.JSON(http.StatusOK, cfg)
+	// Each settings panel sends only its own fields. Preserve omitted columns
+	// while allowing explicit zero fees, zero offsets, and empty strings.
+	var cfg models.SystemConfig
+	writable := map[string]any{
+		"manual_offset":     &cfg.ManualOffset,
+		"manual_ex_rate":    &cfg.ManualExRate,
+		"ship_fee_mail":     &cfg.ShipFeeMail,
+		"ship_fee_711":      &cfg.ShipFee711,
+		"ship_fee_pickup":   &cfg.ShipFeePickup,
+		"tg_bot_token":      &cfg.TgBotToken,
+		"tg_chat_ids":       &cfg.TgChatIds,
+		"bank_name":         &cfg.BankName,
+		"bank_account":      &cfg.BankAccount,
+		"bank_account_name": &cfg.BankAccountName,
+		"banner_url":        &cfg.BannerUrl,
+		"banner_custom_url": &cfg.BannerCustomUrl,
+	}
+	var columns []string
+	for name, value := range fields {
+		target, ok := writable[name]
+		if !ok {
+			continue
+		}
+		if err := json.Unmarshal(value, target); err != nil {
+			return errBadRequest(c, ErrInternal, "invalid value for "+name)
+		}
+		if name == "ship_fee_711" {
+			// xorm maps the existing ShipFee711 field to ship_fee711.
+			name = "ship_fee711"
+		}
+		columns = append(columns, name)
+	}
+	if len(columns) == 0 {
+		return errBadRequest(c, ErrInternal, "no settings to update")
+	}
+	if n, err := database.DB.ID(1).Cols(columns...).Update(&cfg); err != nil || n != 1 {
+		return errInternal(c, "could not save system settings")
+	}
+	return AdminGetConfig(c)
 }
 
 // POST /api/admin/config/test-tg
