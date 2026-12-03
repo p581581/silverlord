@@ -4,7 +4,7 @@
     <aside class="sidebar">
       <div class="sidebar-brand">
         <img src="@/assets/img/logo.png" alt="" class="sidebar-logo" />
-        <span class="sidebar-brand-text">SILVER LORD</span>
+        <span class="sidebar-brand-text brand-wordmark" lang="en">SILVER LORD</span>
       </div>
 
       <nav class="sidebar-nav">
@@ -117,10 +117,8 @@ function logout() {
   opacity: 0.85;
 }
 .sidebar-brand-text {
-  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  -webkit-text-stroke: 0.013em currentColor;
   color: #f1f5f9;
   white-space: nowrap;
 }

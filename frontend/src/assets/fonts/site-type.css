@@ -1,16 +1,9 @@
 @font-face {
-  font-family: 'Line Figures';
+  font-family: 'Line Latin';
   src: url('./line-latin.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
-  unicode-range: U+0025, U+002C, U+002E, U+0030-0039;
-}
-
-@font-face {
-  font-family: 'Line Latin';
-  src: url('./line-latin.woff2') format('woff2');
-  font-weight: 100;
-  font-display: swap;
+  unicode-range: U+0020-007E;
 }
 
 @font-face {
@@ -39,14 +32,14 @@
 }
 
 :root {
-  --site-type: 'Line Figures', 'Line Han', 'TC Thin', 'TC Thin Additional';
+  --site-type: 'Line Latin', 'Line Han', 'TC Thin', 'TC Thin Additional';
   --site-display: var(--site-type), 'Playfair Display', Georgia, serif;
   --site-body: var(--site-type), 'EB Garamond', Georgia, serif;
-  --site-thin: 'Line Latin', var(--site-type), sans-serif;
+  --site-thin: var(--site-type), sans-serif;
 }
 
 :root:lang(ja) {
-  --site-type: 'Line Figures';
+  --site-type: 'Line Latin';
 }
 
 body {

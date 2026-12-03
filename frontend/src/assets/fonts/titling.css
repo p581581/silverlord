@@ -6,7 +6,15 @@
   font-display: swap;
 }
 
-.storefront-titling {
+.storefront-titling,
+.brand-wordmark {
   font-family: 'Silver Lord Titling', 'Helvetica Neue', sans-serif;
   font-weight: 400;
+}
+
+.brand-wordmark {
+  position: relative;
+  top: 2px;
+  letter-spacing: 0.13em;
+  line-height: 1.15;
 }
