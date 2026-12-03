@@ -394,6 +394,24 @@ onUnmounted(() => {
   font-family: monospace;
 }
 
+@media (max-width: 640px) {
+  .products-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .products-title {
+    margin: 0;
+  }
+
+  .products-sub {
+    display: none;
+  }
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
