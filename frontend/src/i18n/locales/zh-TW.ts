@@ -1,5 +1,7 @@
 export default {
   nav: {
+    menu: '選單',
+    closeMenu: '關閉選單',
     products: '選購白銀',
     cart: '購物車',
     admin: '後台管理',

@@ -1,5 +1,7 @@
 export default {
   nav: {
+    menu: 'メニュー',
+    closeMenu: 'メニューを閉じる',
     products: '商品一覧',
     cart: 'カート',
     admin: '管理画面',

@@ -1,5 +1,7 @@
 export default {
   nav: {
+    menu: 'Menu',
+    closeMenu: 'Close menu',
     products: 'Products',
     cart: 'Cart',
     admin: 'Admin',

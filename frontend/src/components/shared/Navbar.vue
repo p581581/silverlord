@@ -48,23 +48,17 @@
         aria-label="語言 / Language"
         @change="onLocaleChange" />
 
-      <button class="hamburger" aria-label="選單" @click="drawerOpen = true">
+      <button ref="menuButton" class="hamburger" :aria-label="t('nav.menu')" :aria-expanded="drawerOpen" @click="drawerOpen = true">
         <i class="pi pi-bars" />
       </button>
     </nav>
 
     <!-- Drawer -->
     <Drawer v-model:visible="drawerOpen" position="right" class="nav-drawer"
+      :aria-label="t('nav.menu')" :show-close-icon="false" @after-hide="menuButton?.focus()"
       :pt="{ root: { style: 'width: min(10.5rem, 100vw); background: #0f172a; border: 0;' } }">
-      <template #header>
-        <div class="drawer-header">
-          <img src="@/assets/img/logo.png" alt="Silver Lord" class="drawer-logo" />
-          <span class="drawer-brand storefront-titling" lang="en">SILVER LORD</span>
-        </div>
-      </template>
-
       <nav class="drawer-nav">
-        <RouterLink to="/" class="drawer-link" :class="{ active: route.path === '/' }" @click="drawerOpen = false">
+        <RouterLink to="/" class="drawer-link" :class="{ active: route.path === '/' }" autofocus @click="drawerOpen = false">
           <i class="pi pi-home" />
           {{ t('nav.products') }}
         </RouterLink>
@@ -85,14 +79,16 @@
         </RouterLink>
       </nav>
 
-      <div class="drawer-footer">
-        <div class="drawer-label">語言 / Language</div>
+      <template #footer>
         <Select v-model="currentLocale" :options="localeOptions" option-label="label" option-value="value"
           class="language-select drawer-language"
-          overlay-class="language-options"
+          overlay-class="language-options drawer-language-options"
           aria-label="語言 / Language"
           @change="onLocaleChange" />
-      </div>
+        <button class="drawer-close" type="button" :aria-label="t('nav.closeMenu')" @click="drawerOpen = false">
+          <i class="pi pi-times" aria-hidden="true" />
+        </button>
+      </template>
     </Drawer>
   </header>
 </template>
@@ -113,6 +109,7 @@ const cart = useCartStore()
 const priceStore = usePriceStore()
 
 const drawerOpen = ref(false)
+const menuButton = ref<HTMLButtonElement | null>(null)
 
 const cartCount = computed(() => cart.items.reduce((sum, i) => sum + i.quantity, 0))
 
@@ -328,7 +325,13 @@ onMounted(() => {
 }
 
 .drawer-language {
-  width: 100%;
+  width: 6rem;
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+.drawer-language :deep(.p-select-label) {
+  padding-inline-end: 0.25rem;
 }
 
 .language-select.p-select {
@@ -366,31 +369,11 @@ onMounted(() => {
 }
 
 /* ── Drawer 內容 ── */
-.drawer-header {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.drawer-logo {
-  height: 1.2rem;
-  width: auto;
-  filter: brightness(0) invert(1);
-  opacity: 0.8;
-}
-
-.drawer-brand {
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  color: #f1f5f9;
-}
-
 .drawer-nav {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding: 1rem 0;
+  padding: max(1rem, env(safe-area-inset-top)) 0 1rem;
 }
 
 .drawer-link {
@@ -399,9 +382,9 @@ onMounted(() => {
   gap: 0.55rem;
   padding: 0.85rem 0.625rem;
   border-radius: 8px;
-  color: #94a3b8;
+  color: #dee6ef;
   font-size: 0.95rem;
-  font-weight: 500;
+  letter-spacing: 0.045em;
   text-decoration: none;
   transition: color 0.15s, background 0.15s;
 }
@@ -414,7 +397,6 @@ onMounted(() => {
 .drawer-link.active {
   color: #fff;
   background: rgba(255, 255, 255, 0.1);
-  font-weight: 600;
 }
 
 .drawer-badge {
@@ -422,7 +404,6 @@ onMounted(() => {
   background: #ef4444;
   color: white;
   font-size: 0.7rem;
-  font-weight: 700;
   border-radius: 9999px;
   min-width: 1.3rem;
   height: 1.3rem;
@@ -432,16 +413,23 @@ onMounted(() => {
   padding: 0 4px;
 }
 
-.drawer-footer {
-  margin-top: auto;
-  padding-bottom: 1.5rem;
+.drawer-close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
 }
 
-.drawer-label {
-  font-size: 0.78rem;
-  color: #475569;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.5rem;
+.drawer-close:hover,
+.drawer-close:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 /* ── RWD ── */
@@ -529,9 +517,7 @@ body:has(.nav-wrapper) {
 }
 
 .nav-drawer .p-drawer-header {
-  background: #0f172a;
-  border-bottom: 1px solid #1e293b;
-  padding: 0.875rem 0.25rem 0.875rem 0.5rem;
+  display: none;
 }
 
 .nav-drawer .p-drawer-content {
@@ -543,13 +529,26 @@ body:has(.nav-wrapper) {
   overflow-y: auto;
 }
 
-.nav-drawer .p-drawer-close-button {
-  color: #64748b !important;
+.nav-drawer .p-drawer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.25rem max(1.5rem, env(safe-area-inset-bottom)) 0.875rem;
 }
 
-.nav-drawer .p-drawer-close-button:hover {
-  color: #f1f5f9 !important;
-  background: rgba(255, 255, 255, 0.08) !important;
+@font-face {
+  font-family: 'Drawer Sans Thin';
+  src: url('@/assets/fonts/drawer-sans-thin.woff') format('woff');
+  font-weight: 100;
+  font-display: swap;
+}
+
+.nav-drawer .drawer-link,
+.nav-drawer .drawer-badge,
+.nav-drawer .p-select-label,
+.drawer-language-options .p-select-option-label {
+  font-family: 'Drawer Sans Thin', 'PingFang TC', sans-serif;
+  font-weight: 100;
 }
 
 /* locale select panel */
