@@ -55,7 +55,7 @@
 
     <!-- Drawer -->
     <Drawer v-model:visible="drawerOpen" position="right" class="nav-drawer"
-      :pt="{ root: { style: 'width: min(15rem, 100vw); background: #0f172a; border: 0;' } }">
+      :pt="{ root: { style: 'width: min(10.5rem, 100vw); background: #0f172a; border: 0;' } }">
       <template #header>
         <div class="drawer-header">
           <img src="@/assets/img/logo.png" alt="Silver Lord" class="drawer-logo" />
@@ -369,19 +369,20 @@ onMounted(() => {
 .drawer-header {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.25rem;
 }
 
 .drawer-logo {
-  height: 1.6rem;
+  height: 1.2rem;
   width: auto;
   filter: brightness(0) invert(1);
   opacity: 0.8;
 }
 
 .drawer-brand {
-  font-size: 1.1rem;
-  letter-spacing: 0.13em;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
   color: #f1f5f9;
 }
 
@@ -395,8 +396,8 @@ onMounted(() => {
 .drawer-link {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.85rem 1rem;
+  gap: 0.55rem;
+  padding: 0.85rem 0.625rem;
   border-radius: 8px;
   color: #94a3b8;
   font-size: 0.95rem;
@@ -432,10 +433,8 @@ onMounted(() => {
 }
 
 .drawer-footer {
-  position: absolute;
-  bottom: 1.5rem;
-  left: 1.25rem;
-  right: 1.25rem;
+  margin-top: auto;
+  padding-bottom: 1.5rem;
 }
 
 .drawer-label {
@@ -532,12 +531,14 @@ body:has(.nav-wrapper) {
 .nav-drawer .p-drawer-header {
   background: #0f172a;
   border-bottom: 1px solid #1e293b;
-  padding: 1.1rem 0.875rem;
+  padding: 0.875rem 0.25rem 0.875rem 0.5rem;
 }
 
 .nav-drawer .p-drawer-content {
   background: #0f172a;
-  padding: 0 1.25rem;
+  padding: 0 0.875rem;
+  display: flex;
+  flex-direction: column;
   flex: 1;
   overflow-y: auto;
 }
