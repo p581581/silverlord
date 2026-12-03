@@ -59,23 +59,31 @@
       :pt="{ root: { style: 'width: min(10.5rem, 100vw); background: #0f172a; border: 0;' } }">
       <nav class="drawer-nav">
         <RouterLink to="/" class="drawer-link" :class="{ active: route.path === '/' }" autofocus @click="drawerOpen = false">
-          <i class="pi pi-home" />
-          {{ t('nav.products') }}
+          <span class="drawer-link-content">
+            <i class="pi pi-home" />
+            {{ t('nav.products') }}
+          </span>
         </RouterLink>
         <RouterLink to="/order-query" class="drawer-link" :class="{ active: route.path === '/order-query' }"
           @click="drawerOpen = false">
-          <i class="pi pi-search" />
-          {{ t('orderQuery.title') }}
+          <span class="drawer-link-content">
+            <i class="pi pi-search" />
+            {{ t('orderQuery.title') }}
+          </span>
         </RouterLink>
         <RouterLink to="/payment" class="drawer-link" exact-active-class="active" @click="drawerOpen = false">
-          <i class="pi pi-credit-card" aria-hidden="true" />
-          {{ t('payment.title') }}
+          <span class="drawer-link-content">
+            <i class="pi pi-credit-card" aria-hidden="true" />
+            {{ t('payment.title') }}
+          </span>
         </RouterLink>
         <RouterLink to="/cart" class="drawer-link" :class="{ active: route.path === '/cart' }"
           @click="drawerOpen = false">
-          <i class="pi pi-shopping-cart" />
-          {{ t('nav.cart') }}
-          <span v-if="cartCount > 0" class="drawer-badge">{{ cartCount }}</span>
+          <span class="drawer-link-content">
+            <i class="pi pi-shopping-cart" />
+            {{ t('nav.cart') }}
+            <span v-if="cartCount > 0" class="drawer-badge">{{ cartCount }}</span>
+          </span>
         </RouterLink>
       </nav>
 
@@ -378,24 +386,38 @@ onMounted(() => {
 
 .drawer-link {
   display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.85rem 0.625rem;
   border-radius: 8px;
   color: #dee6ef;
   font-size: 0.95rem;
   letter-spacing: 0.045em;
   text-decoration: none;
-  transition: color 0.15s, background 0.15s;
+  transition: color 0.15s;
+}
+
+.drawer-link-content {
+  display: flex;
+  align-items: center;
+  width: min-content;
+  word-break: keep-all;
+  gap: 0.55rem;
+  padding: 0.85rem 0.625rem;
+  border-radius: inherit;
+  transition: background-color 0.15s;
 }
 
 .drawer-link:hover {
   color: #f1f5f9;
+}
+
+.drawer-link:hover .drawer-link-content {
   background: rgba(255, 255, 255, 0.07);
 }
 
 .drawer-link.active {
   color: #fff;
+}
+
+.drawer-link.active .drawer-link-content {
   background: rgba(255, 255, 255, 0.1);
 }
 
