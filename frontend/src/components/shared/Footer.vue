@@ -87,7 +87,7 @@ const year = new Date().getFullYear()
 }
 
 .footer-heading {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--site-display);
   color: #f1f5f9;
   font-size: 1.05rem;
   font-weight: 600;
@@ -131,7 +131,7 @@ const year = new Date().getFullYear()
   list-style: disc;
   padding-left: 1.2rem;
   margin: 0;
-  font-family: 'EB Garamond', Georgia, serif;
+  font-family: var(--site-body);
   font-size: 0.95rem;
   line-height: 1.9;
   color: #64748b;
@@ -158,7 +158,8 @@ const year = new Date().getFullYear()
   gap: 0.5rem;
   background: #06C755;
   color: white;
-  font-weight: 700;
+  font-family: var(--site-thin);
+  font-weight: 100;
   font-size: 0.9rem;
   padding: 0.6rem 1.2rem;
   border-radius: 8px;

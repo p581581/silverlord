@@ -146,9 +146,12 @@ function addToCart() {
   display: flex;
   flex-direction: column;
 }
-.product-card:hover {
-  box-shadow: 0 10px 30px rgba(0,0,0,0.11);
-  transform: translateY(-4px);
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.11);
+    transform: translateY(-4px);
+  }
+  .product-card:hover .product-image { transform: scale(1.04); }
 }
 
 /* ── Image 4:5 ── */
@@ -165,7 +168,6 @@ function addToCart() {
   display: block;
   transition: transform 0.5s ease;
 }
-.product-card:hover .product-image { transform: scale(1.04); }
 .image-overlay {
   position: absolute;
   inset: 0;
@@ -198,7 +200,7 @@ function addToCart() {
 
 .product-name-link { text-decoration: none; color: inherit; }
 .product-name {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--site-display);
   font-size: 1.05rem;
   font-weight: 600;
   color: #0f172a;
@@ -210,7 +212,7 @@ function addToCart() {
 .product-name-link:hover .product-name { color: #3d3529; }
 
 .product-desc {
-  font-family: 'EB Garamond', Georgia, serif;
+  font-family: var(--site-body);
   color: #64748b;
   font-size: 0.95rem;
   line-height: 1.65;
@@ -237,11 +239,16 @@ function addToCart() {
 .price-row {
   display: flex;
   align-items: baseline;
-  gap: 0.25rem;
+  gap: 0.3rem;
   margin-bottom: 0.9rem;
 }
-.price-label { font-family: var(--font-ui, sans-serif); font-size: 0.82rem; color: #94a3b8; font-weight: 500; letter-spacing: 0.03em; }
-.price-value { font-family: 'Playfair Display', Georgia, serif; font-size: 1.55rem; font-weight: 700; color: #0f172a; line-height: 1; }
+.price-label,
+.price-value {
+  font-family: var(--site-thin);
+  font-weight: 100;
+}
+.price-label { font-size: 0.85rem; color: #475569; letter-spacing: 0.03em; }
+.price-value { font-size: 1.55rem; color: #0f172a; line-height: 1; -webkit-text-stroke: 0.008em currentColor; }
 .price-row.flash { animation: flash-price 0.8s ease; }
 @keyframes flash-price {
   30% { background: #fef9c3; border-radius: 6px; }
@@ -251,6 +258,7 @@ function addToCart() {
 /* ── Cart Row ── */
 .cart-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
   align-items: center;
   margin-bottom: 0.75rem;
@@ -259,13 +267,15 @@ function addToCart() {
 
 
 .add-btn {
-  flex: 1;
+  flex: 1 1 max-content;
+  box-sizing: border-box;
+  max-width: 100%;
   background: #0f172a;
   color: white;
   border: none;
   border-radius: 8px;
-  padding: 0 0.85rem;
-  height: 2.2rem;
+  padding: 0.45rem 0.85rem;
+  min-height: 2.2rem;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
@@ -274,7 +284,6 @@ function addToCart() {
   justify-content: center;
   gap: 0.4rem;
   transition: background 0.15s;
-  white-space: nowrap;
 }
 .add-btn:hover:not(:disabled) { background: #1e293b; }
 .add-btn:disabled { background: #94a3b8; cursor: not-allowed; }
@@ -282,4 +291,54 @@ function addToCart() {
 /* Countdown */
 .countdown-bar { margin-top: auto; }
 .countdown-progress { height: 3px !important; }
+
+@media (max-width: 640px), (pointer: coarse) and (max-width: 60rem) and (max-height: 32rem) {
+  .product-card {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: calc(100vh - var(--storefront-header-height));
+    min-height: calc(100dvh - var(--storefront-header-height));
+    scroll-margin-top: var(--storefront-header-height);
+  }
+
+  /* All cards on this screen use the same photo area, including sold-out rows. */
+  .image-wrap {
+    --product-info-space: 15rem;
+    height: clamp(7rem, calc(100vh - var(--storefront-header-height) - var(--product-info-space) - 2px), 125cqi);
+    height: clamp(7rem, calc(100dvh - var(--storefront-header-height) - var(--product-info-space) - 2px), 125cqi);
+  }
+  @container (max-width: 20rem) {
+    .image-wrap { --product-info-space: 18.5rem; }
+  }
+
+  .product-image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+    background-color: #000;
+  }
+
+  .product-body {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 0.9rem 1rem;
+    justify-content: space-between;
+  }
+  .product-name { margin-top: 0; overflow-wrap: anywhere; }
+  .product-desc { margin-top: 0; min-height: 0; }
+  .countdown-bar { margin-top: 0; }
+  .add-btn { min-height: 2.75rem; }
+}
+
+@media (pointer: coarse) and (min-width: 31rem) and (max-width: 60rem) and (max-height: 32rem) and (orientation: landscape) {
+  .product-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+  .product-body { min-height: 0; }
+  .image-wrap { height: auto; }
+}
 </style>

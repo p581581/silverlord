@@ -174,12 +174,17 @@
           <div class="image-slots">
             <div v-for="i in 3" :key="i" class="image-slot">
               <div class="slot-preview">
-                <img
+                <button
                   v-if="slotUrl(i - 1)"
-                  :src="resolveImage(slotUrl(i - 1))"
-                  class="slot-thumb"
-                  :alt="`圖片 ${i}`"
-                />
+                  type="button"
+                  class="slot-edit"
+                  :aria-label="t('admin.adjustPhoto') + ' ' + i"
+                  :title="t('admin.adjustPhoto')"
+                  @click="openPhoto(resolveImage(slotUrl(i - 1)), i - 1, 'product-photo.jpg')"
+                >
+                  <img :src="resolveImage(slotUrl(i - 1))" class="slot-thumb" :alt="`圖片 ${i}`" />
+                  <i class="pi pi-pencil" aria-hidden="true" />
+                </button>
                 <div v-else class="slot-empty">
                   <i class="pi pi-image" />
                 </div>
@@ -202,7 +207,7 @@
                 :custom-upload="true"
                 :choose-label="i === 1 ? t('admin.upload') : '+'"
                 class="slot-upload"
-                @uploader="(e: any) => onUpload(e, i - 1)"
+                @uploader="onUpload($event, i - 1)"
               />
               <span class="slot-label">{{ i === 1 ? '主圖' : `圖 ${i}` }}</span>
             </div>
@@ -212,23 +217,47 @@
         <!-- 裁切 Dialog -->
         <Dialog
           v-model:visible="cropVisible"
-          header="框選圖片範圍"
-          :style="{ width: '680px' }"
+          :header="t('admin.adjustPhoto')"
+          :style="{ width: '760px', maxWidth: '96vw' }"
           modal
           :draggable="false"
+          :closable="!cropUploading"
+          :close-on-escape="!cropUploading"
           append-to="body"
         >
-          <div class="crop-wrap">
-            <Cropper
-              ref="cropperRef"
-              :src="cropSrc"
-              :stencil-props="{ aspectRatio: 4 / 5 }"
-              class="cropper"
-            />
+          <div class="crop-layout">
+            <div class="crop-wrap">
+              <Cropper
+                ref="cropperRef"
+                :src="cropSrc"
+                :canvas="photoCanvas"
+                :stencil-props="{ aspectRatio: photoRatio }"
+                :default-size="initialCropSize"
+                image-restriction="none"
+                :transitions="false"
+                :debounce="100"
+                class="cropper"
+                @change="updateCropPreview"
+                @error="photoReadError"
+              />
+            </div>
+            <figure class="crop-preview">
+              <figcaption>{{ t('admin.mobilePhotoPreview') }}</figcaption>
+              <div class="photo-frame">
+                <canvas ref="previewCanvas" width="320" height="400" role="img" :aria-label="t('admin.mobilePhotoPreview')" />
+              </div>
+              <small>{{ t('admin.photoSize') }} · {{ photoCanvas.width }} × {{ photoCanvas.height }} px</small>
+              <Button
+                type="button" icon="pi pi-bullseye" :label="t('admin.centreCoin')"
+                outlined class="centre-coin" :loading="findingCoin"
+                :disabled="!cropReady || findingCoin || cropUploading" @click="centreCoin"
+              />
+              <small role="status" aria-live="polite">{{ coinStatus && t(coinStatus) }}</small>
+            </figure>
           </div>
           <template #footer>
-            <Button label="取消" severity="secondary" outlined @click="cropVisible = false" />
-            <Button label="確認裁切" icon="pi pi-check" :loading="cropUploading" @click="confirmCrop" />
+            <Button :label="t('admin.cancelPhoto')" severity="secondary" outlined :disabled="cropUploading" @click="cropVisible = false" />
+            <Button :label="t('admin.confirmPhoto')" icon="pi pi-check" :disabled="!cropReady || findingCoin || cropUploading" :loading="cropUploading" @click="confirmCrop" />
           </template>
         </Dialog>
         <div class="field-check">
@@ -267,7 +296,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch, onMounted } from 'vue'
+import { computed, nextTick, ref, watch, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'primevue/usetoast'
 import { useConfirm } from 'primevue/useconfirm'
@@ -279,15 +308,16 @@ import Dialog from 'primevue/dialog'
 import InputText from 'primevue/inputtext'
 import InputNumber from 'primevue/inputnumber'
 import Textarea from 'primevue/textarea'
-import FileUpload from 'primevue/fileupload'
+import FileUpload, { type FileUploadUploaderEvent } from 'primevue/fileupload'
 import Checkbox from 'primevue/checkbox'
 import Tag from 'primevue/tag'
 import DatePicker from 'primevue/datepicker'
 import ConfirmDialog from 'primevue/confirmdialog'
-import { Cropper } from 'vue-advanced-cropper'
+import { Cropper, type CropperResult } from 'vue-advanced-cropper'
 import 'vue-advanced-cropper/dist/style.css'
 import api from '@/api'
 import { resolveImage } from '@/api/image'
+import { detectCoinCrop } from './coinFraming'
 
 const { t } = useI18n()
 const toast = useToast()
@@ -483,7 +513,13 @@ async function deleteProduct(id: number) {
 // ── 圖片裁切 ──────────────────────────────────────────────
 const cropVisible = ref(false)
 const cropSrc = ref('')
-const cropperRef = ref<any>(null)
+const photoCanvas = { width: 800, height: 1000, fillColor: '#000' }
+const photoRatio = photoCanvas.width / photoCanvas.height
+const cropperRef = ref<InstanceType<typeof Cropper> | null>(null)
+const previewCanvas = ref<HTMLCanvasElement | null>(null)
+const cropReady = ref(false)
+const findingCoin = ref(false)
+const coinStatus = ref('')
 const cropUploading = ref(false)
 const cropTargetSlot = ref(0)
 let pendingFileName = 'crop.jpg'
@@ -504,36 +540,86 @@ function clearSlot(slot: number) {
   setSlotUrl(slot, '')
 }
 
-function onUpload(event: any, slot: number) {
+function initialCropSize({ imageSize }: { imageSize: { width: number, height: number } }) {
+  const height = Math.min(imageSize.height, imageSize.width / photoRatio)
+  return { width: height * photoRatio, height }
+}
+
+function updateCropPreview(result: CropperResult) {
+  const preview = previewCanvas.value
+  const source = result.canvas
+  const ctx = preview?.getContext('2d')
+  if (!preview || !source || !ctx) return
+  ctx.drawImage(source, 0, 0, preview.width, preview.height)
+  cropReady.value = true
+}
+
+function photoReadError() {
+  cropReady.value = false
+  toast.add({ severity: 'error', summary: t('admin.upload'), detail: t('admin.photoReadError'), life: 3000 })
+}
+
+function openPhoto(src: string, slot: number, name: string) {
   cropTargetSlot.value = slot
-  const file = event.files[0]
-  pendingFileName = file.name
+  pendingFileName = name
+  coinStatus.value = ''
+  findingCoin.value = false
+  cropReady.value = false
+  cropSrc.value = src
+  cropVisible.value = true
+}
+
+async function centreCoin() {
+  const cropper = cropperRef.value
+  if (!cropper || findingCoin.value || !cropReady.value) return
+  const isCurrentPhoto = () => cropVisible.value && cropperRef.value === cropper
+  findingCoin.value = true
+  coinStatus.value = ''
+  try {
+    const crop = await detectCoinCrop(cropSrc.value, photoRatio)
+    if (!isCurrentPhoto()) return
+    if (crop) {
+      cropper.setCoordinates([{ width: crop.width, height: crop.height }, { left: crop.left, top: crop.top }])
+      await nextTick()
+      updateCropPreview(cropper.getResult())
+      coinStatus.value = 'admin.coinCentred'
+    } else {
+      coinStatus.value = 'admin.coinNotFound'
+    }
+  } catch {
+    if (isCurrentPhoto()) coinStatus.value = 'admin.coinNotFound'
+  } finally {
+    if (isCurrentPhoto()) findingCoin.value = false
+  }
+}
+
+function onUpload(event: FileUploadUploaderEvent, slot: number) {
+  const file = Array.isArray(event.files) ? event.files[0] : event.files
+  if (!file) return
   const reader = new FileReader()
-  reader.onload = (e) => {
-    cropSrc.value = e.target?.result as string
-    cropVisible.value = true
+  reader.onerror = photoReadError
+  reader.onload = () => {
+    openPhoto(reader.result as string, slot, file.name.replace(/\.[^.]+$/, '') + '.jpg')
   }
   reader.readAsDataURL(file)
 }
 
 async function confirmCrop() {
+  const canvas = cropperRef.value?.getResult().canvas
+  if (!canvas || !cropReady.value || cropUploading.value) return
   cropUploading.value = true
   try {
-    const { canvas } = cropperRef.value.getResult()
-    canvas.toBlob(async (blob: Blob | null) => {
-      if (!blob) return
-      const formData = new FormData()
-      formData.append('file', blob, pendingFileName)
-      const res = await api.post('/api/admin/upload', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      })
-      setSlotUrl(cropTargetSlot.value, res.data.url)
-      toast.add({ severity: 'success', summary: t('admin.upload'), detail: 'OK', life: 2000 })
-      cropVisible.value = false
-      cropUploading.value = false
-    }, 'image/jpeg', 0.92)
+    const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.92))
+    if (!blob) throw new Error()
+    const formData = new FormData()
+    formData.append('file', blob, pendingFileName)
+    const res = await api.post('/api/admin/upload', formData)
+    setSlotUrl(cropTargetSlot.value, res.data.url)
+    toast.add({ severity: 'success', summary: t('admin.upload'), detail: 'OK', life: 2000 })
+    cropVisible.value = false
   } catch (err: any) {
-    toast.add({ severity: 'error', summary: 'Error', detail: err.userMessage, life: 3000 })
+    toast.add({ severity: 'error', summary: t('admin.upload'), detail: err?.userMessage || t('errors.INTERNAL_ERROR'), life: 3000 })
+  } finally {
     cropUploading.value = false
   }
 }
@@ -569,8 +655,8 @@ onMounted(fetchProducts)
 .image-slot { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
 .slot-preview {
   position: relative;
-  width: 90px;
-  height: 90px;
+  width: 120px;
+  aspect-ratio: 325 / 201;
   border: 2px dashed #e0e0e0;
   border-radius: 8px;
   overflow: visible;
@@ -579,7 +665,10 @@ onMounted(fetchProducts)
   align-items: center;
   justify-content: center;
 }
-.slot-thumb { width: 90px; height: 90px; object-fit: cover; border-radius: 6px; display: block; }
+.slot-preview:has(.slot-thumb) { border: 0; background: #000; }
+.slot-thumb { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: contain; border-radius: inherit; display: block; }
+.slot-edit { position: absolute; inset: 0; border: 0; padding: 0; border-radius: inherit; cursor: pointer; background: #000; }
+.slot-edit i { position: absolute; bottom: 3px; right: 3px; padding: 4px; border-radius: 50%; background: #111b; color: #fff; font-size: 0.75rem; }
 .slot-empty { display: flex; align-items: center; justify-content: center; color: #ccc; font-size: 1.8rem; width: 100%; height: 100%; }
 .slot-remove {
   position: absolute !important;
@@ -616,9 +705,27 @@ onMounted(fetchProducts)
 .stock-modal { display: flex; flex-direction: column; gap: 1rem; padding: 0.5rem 0; }
 .stock-product-name { font-weight: 600; font-size: 1rem; color: #1a1a2e; margin: 0; }
 
+.crop-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+.crop-preview { margin: 0; display: grid; gap: 0.5rem; }
+.crop-preview small { color: #586174; }
+.centre-coin { justify-self: start; }
+.crop-preview [role=status]:empty { display: none; }
+.photo-frame {
+  width: min(100%, 325px);
+  aspect-ratio: 325 / 201;
+  background: #000;
+  display: flex;
+  justify-content: center;
+}
+.photo-frame canvas { display: block; height: 100%; width: auto; }
 .crop-wrap {
   width: 100%;
-  height: 420px;
+  height: min(420px, 55vh);
   background: #1a1a1a;
   border-radius: 8px;
   overflow: hidden;
@@ -626,5 +733,10 @@ onMounted(fetchProducts)
 .cropper {
   width: 100%;
   height: 100%;
+}
+@media (max-width: 600px) {
+  .crop-layout { grid-template-columns: minmax(0, 1fr); }
+  .crop-wrap { height: min(300px, 35vh); }
+  .crop-preview { width: min(100%, 325px); margin-inline: auto; }
 }
 </style>

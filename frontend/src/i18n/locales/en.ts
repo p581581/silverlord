@@ -1,5 +1,7 @@
 export default {
   nav: {
+    menu: 'Menu',
+    closeMenu: 'Close menu',
     products: 'Products',
     cart: 'Cart',
     admin: 'Admin',
@@ -102,6 +104,15 @@ export default {
     premiumPercent: 'Premium (%)',
     image: 'Image',
     upload: 'Upload Image',
+    adjustPhoto: 'Adjust product photo',
+    centreCoin: 'Auto-centre coin',
+    coinCentred: 'Coin centred. You can fine-tune the crop.',
+    coinNotFound: 'No single, clear circular rim was found. Adjust the crop manually.',
+    mobilePhotoPreview: 'Mobile product list preview',
+    photoSize: 'Photo size',
+    confirmPhoto: 'Upload photo',
+    cancelPhoto: 'Cancel',
+    photoReadError: 'Unable to read this image. Please choose it again.',
     isActive: 'Active',
     productType: 'Type',
     stockQty: 'Stock Qty',

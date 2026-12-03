@@ -1,0 +1,12 @@
+@font-face {
+  font-family: 'Silver Lord Titling';
+  src: url('./silver-lord-titling.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.storefront-titling {
+  font-family: 'Silver Lord Titling', 'Helvetica Neue', sans-serif;
+  font-weight: 400;
+}

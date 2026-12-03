@@ -1,5 +1,7 @@
 export default {
   nav: {
+    menu: 'メニュー',
+    closeMenu: 'メニューを閉じる',
     products: '商品一覧',
     cart: 'カート',
     admin: '管理画面',
@@ -102,6 +104,15 @@ export default {
     premiumPercent: 'プレミアム (%)',
     image: '商品画像',
     upload: '画像アップロード',
+    adjustPhoto: '商品写真を調整',
+    centreCoin: '銀貨を自動で中央に配置',
+    coinCentred: '銀貨を中央に配置しました。手動で微調整できます。',
+    coinNotFound: '円形の輪郭を一つに特定できませんでした。切り抜き枠を手動で調整してください。',
+    mobilePhotoPreview: 'スマートフォンの商品一覧プレビュー',
+    photoSize: '写真サイズ',
+    confirmPhoto: 'アップロードする',
+    cancelPhoto: 'キャンセル',
+    photoReadError: '画像を読み込めません。もう一度選んでください。',
     isActive: '公開中',
     productType: '商品タイプ',
     stockQty: '在庫数',

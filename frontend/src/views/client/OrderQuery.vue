@@ -482,7 +482,7 @@ function formatDate(iso: string) {
 }
 
 .remit-header {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--site-display);
   font-size: 1rem;
   font-weight: 600;
   color: #0f172a;
@@ -493,7 +493,7 @@ function formatDate(iso: string) {
 }
 
 .remit-hint {
-  font-family: 'EB Garamond', Georgia, serif;
+  font-family: var(--site-body);
   font-size: 0.95rem;
   color: #64748b;
   margin-bottom: 1rem;

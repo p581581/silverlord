@@ -1,5 +1,7 @@
 export default {
   nav: {
+    menu: '選單',
+    closeMenu: '關閉選單',
     products: '選購白銀',
     cart: '購物車',
     admin: '後台管理',
@@ -102,6 +104,15 @@ export default {
     premiumPercent: '溢價 (%)',
     image: '商品圖片',
     upload: '上傳圖片',
+    adjustPhoto: '調整商品照片',
+    centreCoin: '自動置中銀幣',
+    coinCentred: '已置中銀幣，可繼續微調。',
+    coinNotFound: '找不到明確的單一圓形外緣，請手動調整裁切框。',
+    mobilePhotoPreview: '手機商品列表預覽',
+    photoSize: '照片尺寸',
+    confirmPhoto: '確認上傳',
+    cancelPhoto: '取消',
+    photoReadError: '無法讀取這張圖片，請重新選擇。',
     isActive: '上架中',
     productType: '商品性質',
     stockQty: '庫存數量',

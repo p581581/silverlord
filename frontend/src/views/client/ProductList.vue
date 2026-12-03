@@ -6,13 +6,8 @@
     <section class="hero" :style="heroBgStyle">
       <div class="hero-overlay" />
       <div class="hero-content">
-        <h1 class="hero-title" lang="en">Master True Wealth</h1>
-        <button class="hero-cta" lang="en" @click="scrollToProducts">
-          <svg class="hero-cta-frame" viewBox="0 0 102 32" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path d="M4.5 .5 H97.5 L101.5 4.5 V27.5 L97.5 31.5 H4.5 L.5 27.5 V4.5 Z" vector-effect="non-scaling-stroke" />
-          </svg>
-          explore
-        </button>
+        <h1 class="hero-title storefront-titling" lang="en">Master True Wealth</h1>
+        <button class="hero-cta storefront-titling" lang="en" @click="scrollToProducts">Explore</button>
       </div>
     </section>
 
@@ -191,13 +186,14 @@ onUnmounted(() => {
 }
 
 .hero-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(2.8rem, 6.5vw, 4.5rem);
-  font-weight: 700;
-  letter-spacing: 0.012em;
+  font-size: clamp(1.2rem, calc(7vw - 0.1875rem), 4.5rem);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding-inline-start: 0.12em;
   line-height: 1.14;
   text-wrap: balance;
   color: #f5f0e8;
+  text-shadow: 0 1px 4px rgba(10, 14, 28, 0.6);
   margin: 0;
 }
 
@@ -220,40 +216,26 @@ onUnmounted(() => {
   .hero-content {
     gap: 1.5rem;
   }
-
-  .hero-title {
-    font-size: 2rem;
-  }
 }
 
 .hero-cta {
   position: relative;
-  isolation: isolate;
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 6.375rem;
   min-height: 32px;
   line-height: 1.25;
-  font-family: 'Playfair Display', Georgia, serif;
   background: transparent;
   color: #f5f0e8;
-  border: 1px solid transparent;
-  padding: 0.25rem 1rem 0.45rem;
+  border: 1px solid rgba(200, 191, 168, 0.8);
+  border-radius: 8px;
+  padding: 0.3rem calc(0.75rem - 0.12em) 0.3rem 0.75rem;
   font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.015em currentColor;
   cursor: pointer;
-  transition: color 0.2s;
-}
-
-.hero-cta-frame {
-  position: absolute;
-  top: -1px;
-  left: -1px;
-  width: calc(100% + 2px);
-  height: calc(100% + 2px);
-  z-index: -1;
-  pointer-events: none;
-  fill: transparent;
-  stroke: rgba(200, 191, 168, 0.6);
-  transition: fill 0.2s, stroke 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
 /* Keep the compact outline easy to tap. */
@@ -264,12 +246,9 @@ onUnmounted(() => {
 }
 
 .hero-cta:hover {
+  background-color: rgba(200, 191, 168, 0.15);
+  border-color: #c8bfa8;
   color: #fff;
-}
-
-.hero-cta:hover .hero-cta-frame {
-  fill: rgba(200, 191, 168, 0.15);
-  stroke: #c8bfa8;
 }
 
 /* ── About ── */
@@ -292,7 +271,7 @@ onUnmounted(() => {
 }
 
 .about-label {
-  font-family: 'EB Garamond', Georgia, serif;
+  font-family: var(--site-body);
   font-size: 0.8rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -301,7 +280,7 @@ onUnmounted(() => {
 }
 
 .about-quote {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--site-display);
   font-size: clamp(1.3rem, 2.5vw, 1.75rem);
   font-style: italic;
   font-weight: 500;
@@ -318,7 +297,7 @@ onUnmounted(() => {
 }
 
 .about-body {
-  font-family: 'EB Garamond', Georgia, serif;
+  font-family: var(--site-body);
   font-size: 1.1rem;
   color: #475569;
   line-height: 2;
@@ -340,7 +319,7 @@ onUnmounted(() => {
 }
 
 .stat-value {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--site-display);
   font-size: 1.4rem;
   font-weight: 700;
   color: #0f172a;
@@ -348,7 +327,7 @@ onUnmounted(() => {
 }
 
 .stat-label {
-  font-family: 'EB Garamond', Georgia, serif;
+  font-family: var(--site-body);
   font-size: 0.82rem;
   color: #94a3b8;
   letter-spacing: 0.08em;
@@ -377,7 +356,7 @@ onUnmounted(() => {
 }
 
 .products-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--site-display);
   font-size: 1.9rem;
   font-weight: 700;
   color: #0f172a;
@@ -387,7 +366,7 @@ onUnmounted(() => {
 }
 
 .products-sub {
-  font-family: 'EB Garamond', Georgia, serif;
+  font-family: var(--site-body);
   font-style: italic;
   color: #64748b;
   font-size: 1.05rem;
@@ -410,13 +389,52 @@ onUnmounted(() => {
 
 .price-badge-countdown {
   font-weight: 700;
-  font-family: monospace;
+  font-family: var(--site-type), monospace;
+}
+
+@media (max-width: 640px) {
+  .products-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .products-title {
+    font-family: var(--site-type), 'Playfair Display', Georgia, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    font-size: 1.625rem;
+    margin: 0;
+  }
+
+  .products-sub {
+    display: none;
+  }
 }
 
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 1.75rem;
+}
+
+@media (max-width: 640px), (pointer: coarse) and (max-width: 60rem) and (max-height: 32rem) {
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+    container-type: inline-size;
+  }
+
+  /* Keep the scroll control clear of the card's purchase buttons. */
+  .scroll-top-btn {
+    top: calc(var(--storefront-header-height) - 2.75rem);
+    left: 0.5rem;
+    right: auto;
+    bottom: auto;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    color: #cbd5e1;
+  }
 }
 
 .center-msg {

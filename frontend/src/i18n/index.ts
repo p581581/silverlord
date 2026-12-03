@@ -17,9 +17,12 @@ function detectLocale(): Locale {
   return 'en'
 }
 
+const initialLocale = detectLocale()
+document.documentElement.lang = initialLocale
+
 export const i18n = createI18n({
   legacy: false,
-  locale: detectLocale(),
+  locale: initialLocale,
   fallbackLocale: 'en',
   messages: {
     'zh-TW': zhTW,

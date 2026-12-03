@@ -301,7 +301,7 @@ function addToCart() {
 }
 
 .product-name {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--site-display);
   font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -310,7 +310,7 @@ function addToCart() {
 }
 
 .product-desc {
-  font-family: 'EB Garamond', Georgia, serif;
+  font-family: var(--site-body);
   font-size: 1.05rem;
   color: #64748b;
   line-height: 1.85;
@@ -350,8 +350,10 @@ function addToCart() {
 }
 
 .price-value {
+  font-family: var(--site-thin);
   font-size: 2rem;
-  font-weight: 800;
+  font-weight: 100;
+  -webkit-text-stroke: 0.008em currentColor;
   color: #0f172a;
 }
 
