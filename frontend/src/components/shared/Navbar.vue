@@ -165,7 +165,7 @@ onMounted(() => {
   min-width: 0;
   color: #94a3b8;
   font-size: 0.72rem;
-  font-family: 'Courier New', monospace;
+  font-family: var(--site-type), 'Courier New', monospace;
   letter-spacing: 0.02em;
   overflow: hidden;
 }
@@ -189,7 +189,7 @@ onMounted(() => {
   gap: 0.4rem;
   color: #e2e8f0;
   font-weight: 600;
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--site-type), Inter, system-ui, sans-serif;
   white-space: nowrap;
 }
 
@@ -569,7 +569,7 @@ body:has(.nav-wrapper) {
 .nav-drawer .drawer-badge,
 .nav-drawer .p-select-label,
 .drawer-language-options .p-select-option-label {
-  font-family: 'Drawer Sans Thin', 'PingFang TC', sans-serif;
+  font-family: var(--site-type), 'Drawer Sans Thin', 'PingFang TC', sans-serif;
   font-weight: 100;
 }
 

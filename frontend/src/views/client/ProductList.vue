@@ -271,7 +271,7 @@ onUnmounted(() => {
 }
 
 .about-label {
-  font-family: 'EB Garamond', Georgia, serif;
+  font-family: var(--site-body);
   font-size: 0.8rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -280,7 +280,7 @@ onUnmounted(() => {
 }
 
 .about-quote {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--site-display);
   font-size: clamp(1.3rem, 2.5vw, 1.75rem);
   font-style: italic;
   font-weight: 500;
@@ -297,7 +297,7 @@ onUnmounted(() => {
 }
 
 .about-body {
-  font-family: 'EB Garamond', Georgia, serif;
+  font-family: var(--site-body);
   font-size: 1.1rem;
   color: #475569;
   line-height: 2;
@@ -319,7 +319,7 @@ onUnmounted(() => {
 }
 
 .stat-value {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--site-display);
   font-size: 1.4rem;
   font-weight: 700;
   color: #0f172a;
@@ -327,7 +327,7 @@ onUnmounted(() => {
 }
 
 .stat-label {
-  font-family: 'EB Garamond', Georgia, serif;
+  font-family: var(--site-body);
   font-size: 0.82rem;
   color: #94a3b8;
   letter-spacing: 0.08em;
@@ -356,7 +356,7 @@ onUnmounted(() => {
 }
 
 .products-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--site-display);
   font-size: 1.9rem;
   font-weight: 700;
   color: #0f172a;
@@ -366,7 +366,7 @@ onUnmounted(() => {
 }
 
 .products-sub {
-  font-family: 'EB Garamond', Georgia, serif;
+  font-family: var(--site-body);
   font-style: italic;
   color: #64748b;
   font-size: 1.05rem;
@@ -389,7 +389,7 @@ onUnmounted(() => {
 
 .price-badge-countdown {
   font-weight: 700;
-  font-family: monospace;
+  font-family: var(--site-type), monospace;
 }
 
 @media (max-width: 640px) {
@@ -402,7 +402,7 @@ onUnmounted(() => {
   }
 
   .products-title {
-    font-family: 'Playfair Display', Georgia, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    font-family: var(--site-type), 'Playfair Display', Georgia, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     font-size: 1.625rem;
     margin: 0;
   }
@@ -416,6 +416,25 @@ onUnmounted(() => {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 1.75rem;
+}
+
+@media (max-width: 640px), (pointer: coarse) and (max-width: 60rem) and (max-height: 32rem) {
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+    container-type: inline-size;
+  }
+
+  /* Keep the scroll control clear of the card's purchase buttons. */
+  .scroll-top-btn {
+    top: calc(var(--storefront-header-height) - 2.75rem);
+    left: 0.5rem;
+    right: auto;
+    bottom: auto;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    color: #cbd5e1;
+  }
 }
 
 .center-msg {
