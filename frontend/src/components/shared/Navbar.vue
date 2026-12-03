@@ -55,7 +55,7 @@
 
     <!-- Drawer -->
     <Drawer v-model:visible="drawerOpen" position="right" class="nav-drawer"
-      :pt="{ root: { style: 'width: 280px; background: #0f172a; border: 0;' } }">
+      :pt="{ root: { style: 'width: min(15rem, 100vw); background: #0f172a; border: 0;' } }">
       <template #header>
         <div class="drawer-header">
           <img src="@/assets/img/logo.png" alt="Silver Lord" class="drawer-logo" />
@@ -236,6 +236,8 @@ onMounted(() => {
 }
 
 .brand-text {
+  position: relative;
+  top: 2px;
   font-size: 1.5rem;
   letter-spacing: 0.13em;
   line-height: 1.15;
@@ -530,7 +532,7 @@ body:has(.nav-wrapper) {
 .nav-drawer .p-drawer-header {
   background: #0f172a;
   border-bottom: 1px solid #1e293b;
-  padding: 1.1rem 1.25rem;
+  padding: 1.1rem 0.875rem;
 }
 
 .nav-drawer .p-drawer-content {
