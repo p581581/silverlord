@@ -174,12 +174,17 @@
           <div class="image-slots">
             <div v-for="i in 3" :key="i" class="image-slot">
               <div class="slot-preview">
-                <img
+                <button
                   v-if="slotUrl(i - 1)"
-                  :src="resolveImage(slotUrl(i - 1))"
-                  class="slot-thumb"
-                  :alt="`圖片 ${i}`"
-                />
+                  type="button"
+                  class="slot-edit"
+                  :aria-label="t('admin.adjustPhoto') + ' ' + i"
+                  :title="t('admin.adjustPhoto')"
+                  @click="openPhoto(resolveImage(slotUrl(i - 1)), i - 1, 'product-photo.jpg')"
+                >
+                  <img :src="resolveImage(slotUrl(i - 1))" class="slot-thumb" :alt="`圖片 ${i}`" />
+                  <i class="pi pi-pencil" aria-hidden="true" />
+                </button>
                 <div v-else class="slot-empty">
                   <i class="pi pi-image" />
                 </div>
@@ -228,6 +233,8 @@
                 :canvas="photoCanvas"
                 :stencil-props="{ aspectRatio: photoRatio }"
                 :default-size="initialCropSize"
+                image-restriction="none"
+                :transitions="false"
                 :debounce="100"
                 class="cropper"
                 @change="updateCropPreview"
@@ -240,11 +247,17 @@
                 <canvas ref="previewCanvas" width="320" height="400" role="img" :aria-label="t('admin.mobilePhotoPreview')" />
               </div>
               <small>{{ t('admin.photoSize') }} · {{ photoCanvas.width }} × {{ photoCanvas.height }} px</small>
+              <Button
+                type="button" icon="pi pi-bullseye" :label="t('admin.centreCoin')"
+                outlined class="centre-coin" :loading="findingCoin"
+                :disabled="!cropReady || findingCoin || cropUploading" @click="centreCoin"
+              />
+              <small role="status" aria-live="polite">{{ coinStatus && t(coinStatus) }}</small>
             </figure>
           </div>
           <template #footer>
             <Button :label="t('admin.cancelPhoto')" severity="secondary" outlined :disabled="cropUploading" @click="cropVisible = false" />
-            <Button :label="t('admin.confirmPhoto')" icon="pi pi-check" :disabled="!cropReady || cropUploading" :loading="cropUploading" @click="confirmCrop" />
+            <Button :label="t('admin.confirmPhoto')" icon="pi pi-check" :disabled="!cropReady || findingCoin || cropUploading" :loading="cropUploading" @click="confirmCrop" />
           </template>
         </Dialog>
         <div class="field-check">
@@ -283,7 +296,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch, onMounted } from 'vue'
+import { computed, nextTick, ref, watch, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'primevue/usetoast'
 import { useConfirm } from 'primevue/useconfirm'
@@ -304,6 +317,7 @@ import { Cropper, type CropperResult } from 'vue-advanced-cropper'
 import 'vue-advanced-cropper/dist/style.css'
 import api from '@/api'
 import { resolveImage } from '@/api/image'
+import { detectCoinCrop } from './coinFraming'
 
 const { t } = useI18n()
 const toast = useToast()
@@ -504,6 +518,8 @@ const photoRatio = photoCanvas.width / photoCanvas.height
 const cropperRef = ref<InstanceType<typeof Cropper> | null>(null)
 const previewCanvas = ref<HTMLCanvasElement | null>(null)
 const cropReady = ref(false)
+const findingCoin = ref(false)
+const coinStatus = ref('')
 const cropUploading = ref(false)
 const cropTargetSlot = ref(0)
 let pendingFileName = 'crop.jpg'
@@ -543,17 +559,47 @@ function photoReadError() {
   toast.add({ severity: 'error', summary: t('admin.upload'), detail: t('admin.photoReadError'), life: 3000 })
 }
 
+function openPhoto(src: string, slot: number, name: string) {
+  cropTargetSlot.value = slot
+  pendingFileName = name
+  coinStatus.value = ''
+  findingCoin.value = false
+  cropReady.value = false
+  cropSrc.value = src
+  cropVisible.value = true
+}
+
+async function centreCoin() {
+  const cropper = cropperRef.value
+  if (!cropper || findingCoin.value || !cropReady.value) return
+  const isCurrentPhoto = () => cropVisible.value && cropperRef.value === cropper
+  findingCoin.value = true
+  coinStatus.value = ''
+  try {
+    const crop = await detectCoinCrop(cropSrc.value, photoRatio)
+    if (!isCurrentPhoto()) return
+    if (crop) {
+      cropper.setCoordinates([{ width: crop.width, height: crop.height }, { left: crop.left, top: crop.top }])
+      await nextTick()
+      updateCropPreview(cropper.getResult())
+      coinStatus.value = 'admin.coinCentred'
+    } else {
+      coinStatus.value = 'admin.coinNotFound'
+    }
+  } catch {
+    if (isCurrentPhoto()) coinStatus.value = 'admin.coinNotFound'
+  } finally {
+    if (isCurrentPhoto()) findingCoin.value = false
+  }
+}
+
 function onUpload(event: FileUploadUploaderEvent, slot: number) {
   const file = Array.isArray(event.files) ? event.files[0] : event.files
   if (!file) return
   const reader = new FileReader()
   reader.onerror = photoReadError
   reader.onload = () => {
-    cropTargetSlot.value = slot
-    pendingFileName = file.name.replace(/\.[^.]+$/, '') + '.jpg'
-    cropReady.value = false
-    cropSrc.value = reader.result as string
-    cropVisible.value = true
+    openPhoto(reader.result as string, slot, file.name.replace(/\.[^.]+$/, '') + '.jpg')
   }
   reader.readAsDataURL(file)
 }
@@ -621,6 +667,8 @@ onMounted(fetchProducts)
 }
 .slot-preview:has(.slot-thumb) { border: 0; background: #000; }
 .slot-thumb { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: contain; border-radius: inherit; display: block; }
+.slot-edit { position: absolute; inset: 0; border: 0; padding: 0; border-radius: inherit; cursor: pointer; background: #000; }
+.slot-edit i { position: absolute; bottom: 3px; right: 3px; padding: 4px; border-radius: 50%; background: #111b; color: #fff; font-size: 0.75rem; }
 .slot-empty { display: flex; align-items: center; justify-content: center; color: #ccc; font-size: 1.8rem; width: 100%; height: 100%; }
 .slot-remove {
   position: absolute !important;
@@ -665,6 +713,8 @@ onMounted(fetchProducts)
 }
 .crop-preview { margin: 0; display: grid; gap: 0.5rem; }
 .crop-preview small { color: #586174; }
+.centre-coin { justify-self: start; }
+.crop-preview [role=status]:empty { display: none; }
 .photo-frame {
   width: min(100%, 325px);
   aspect-ratio: 325 / 201;

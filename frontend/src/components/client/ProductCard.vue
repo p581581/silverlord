@@ -296,10 +296,20 @@ function addToCart() {
   .product-card {
     box-sizing: border-box;
     display: grid;
-    grid-template-rows: minmax(7rem, 1fr) auto;
+    grid-template-rows: auto 1fr;
     min-height: calc(100vh - var(--storefront-header-height));
     min-height: calc(100dvh - var(--storefront-header-height));
     scroll-margin-top: var(--storefront-header-height);
+  }
+
+  /* All cards on this screen use the same photo area, including sold-out rows. */
+  .image-wrap {
+    --product-info-space: 15rem;
+    height: clamp(7rem, calc(100vh - var(--storefront-header-height) - var(--product-info-space) - 2px), 125cqi);
+    height: clamp(7rem, calc(100dvh - var(--storefront-header-height) - var(--product-info-space) - 2px), 125cqi);
+  }
+  @container (max-width: 20rem) {
+    .image-wrap { --product-info-space: 18.5rem; }
   }
 
   .product-image {
@@ -314,8 +324,6 @@ function addToCart() {
   .product-body {
     box-sizing: border-box;
     min-width: 0;
-    /* At the card's full width, a 4:5 photo is 125cqi tall. */
-    min-height: calc(100dvh - var(--storefront-header-height) - 125cqi);
     padding: 0.9rem 1rem;
     justify-content: space-between;
   }
@@ -331,5 +339,6 @@ function addToCart() {
     grid-template-rows: auto;
   }
   .product-body { min-height: 0; }
+  .image-wrap { height: auto; }
 }
 </style>
