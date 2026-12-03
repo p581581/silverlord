@@ -307,8 +307,6 @@ function addToCart() {
     inset: 0;
     height: 100%;
     aspect-ratio: auto;
-    object-fit: contain;
-    background: #11151b;
   }
 
   .product-body {
