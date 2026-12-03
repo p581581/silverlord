@@ -6,8 +6,8 @@
     <section class="hero" :style="heroBgStyle">
       <div class="hero-overlay" />
       <div class="hero-content">
-        <h1 class="hero-title" lang="en">Master True Wealth</h1>
-        <button class="hero-cta" lang="en" @click="scrollToProducts">explore</button>
+        <h1 class="hero-title storefront-titling" lang="en">Master True Wealth</h1>
+        <button class="hero-cta storefront-titling" lang="en" @click="scrollToProducts">Explore</button>
       </div>
     </section>
 
@@ -155,14 +155,6 @@ onUnmounted(() => {
 }
 
 /* ── Hero ── */
-@font-face {
-  font-family: 'Silver Lord Titling';
-  src: url('@/assets/fonts/silver-lord-titling.woff') format('woff');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 .hero {
   position: relative;
   background-size: cover;
@@ -194,9 +186,7 @@ onUnmounted(() => {
 }
 
 .hero-title {
-  font-family: 'Silver Lord Titling', 'Helvetica Neue', sans-serif;
   font-size: clamp(1.2rem, calc(7vw - 0.1875rem), 4.5rem);
-  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   padding-inline-start: 0.12em;
@@ -232,17 +222,18 @@ onUnmounted(() => {
   position: relative;
   -webkit-appearance: none;
   appearance: none;
+  min-width: 6.375rem;
   min-height: 32px;
   line-height: 1.25;
-  font-family: 'Playfair Display', Georgia, serif;
   background: transparent;
   color: #f5f0e8;
   border: 1px solid rgba(200, 191, 168, 0.8);
   border-radius: 8px;
-  padding: 0.25rem 1rem 0.45rem;
+  padding: 0.3rem calc(0.75rem - 0.12em) 0.3rem 0.75rem;
   font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.015em currentColor;
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }

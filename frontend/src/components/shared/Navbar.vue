@@ -22,7 +22,7 @@
 
     <RouterLink to="/" class="navbar-brand">
       <img src="@/assets/img/logo.png" alt="" class="brand-logo" />
-      <span class="brand-text">SILVER LORD</span>
+      <span class="brand-text storefront-titling" lang="en">SILVER LORD</span>
     </RouterLink>
 
     <nav class="navbar-links" :lang="locale">
@@ -59,7 +59,7 @@
       <template #header>
         <div class="drawer-header">
           <img src="@/assets/img/logo.png" alt="Silver Lord" class="drawer-logo" />
-          <span class="drawer-brand">SILVER LORD</span>
+          <span class="drawer-brand storefront-titling" lang="en">SILVER LORD</span>
         </div>
       </template>
 
@@ -236,10 +236,8 @@ onMounted(() => {
 }
 
 .brand-text {
-  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.13em;
   line-height: 1.15;
   color: #f1f5f9;
 }
@@ -380,10 +378,8 @@ onMounted(() => {
 }
 
 .drawer-brand {
-  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.13em;
   color: #f1f5f9;
 }
 
