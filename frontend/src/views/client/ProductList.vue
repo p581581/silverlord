@@ -155,6 +155,14 @@ onUnmounted(() => {
 }
 
 /* ── Hero ── */
+@font-face {
+  font-family: 'Silver Lord Titling';
+  src: url('@/assets/fonts/silver-lord-titling.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 .hero {
   position: relative;
   background-size: cover;
@@ -186,13 +194,16 @@ onUnmounted(() => {
 }
 
 .hero-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(2.8rem, 6.5vw, 4.5rem);
-  font-weight: 700;
-  letter-spacing: 0.012em;
+  font-family: 'Silver Lord Titling', 'Helvetica Neue', sans-serif;
+  font-size: clamp(1.2rem, calc(7vw - 0.1875rem), 4.5rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding-inline-start: 0.12em;
   line-height: 1.14;
   text-wrap: balance;
   color: #f5f0e8;
+  text-shadow: 0 1px 4px rgba(10, 14, 28, 0.6);
   margin: 0;
 }
 
@@ -214,10 +225,6 @@ onUnmounted(() => {
 
   .hero-content {
     gap: 1.5rem;
-  }
-
-  .hero-title {
-    font-size: 2rem;
   }
 }
 
