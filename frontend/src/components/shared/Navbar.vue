@@ -55,7 +55,7 @@
 
     <!-- Drawer -->
     <Drawer v-model:visible="drawerOpen" position="right" class="nav-drawer"
-      :pt="{ root: { style: 'width: 280px; background: #0f172a;' } }">
+      :pt="{ root: { style: 'width: 280px; background: #0f172a; border: 0;' } }">
       <template #header>
         <div class="drawer-header">
           <img src="@/assets/img/logo.png" alt="Silver Lord" class="drawer-logo" />
