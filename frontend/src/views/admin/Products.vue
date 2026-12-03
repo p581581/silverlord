@@ -38,7 +38,7 @@
             <span class="price-tag">NT$ {{ data.price?.toLocaleString() ?? '-' }}</span>
           </template>
         </Column>
-        <Column :header="t('admin.isActive')">
+        <Column :header="t('admin.isActive')" style="white-space: nowrap">
           <template #body="{ data }">
             <Tag
               :value="data.is_active ? t('admin.isActive') : t('product.outOfStock')"
