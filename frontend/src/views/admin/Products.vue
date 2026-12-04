@@ -25,7 +25,7 @@
           </template>
         </Column>
         <Column :header="t('admin.weightHeader')" class="product-spec-column">
-          <template #body="{ data }">{{ data.weight }}toz</template>
+          <template #body="{ data }">{{ data.weight }} toz</template>
         </Column>
         <Column :header="t('admin.premiumPercent')">
           <template #body="{ data }">{{ data.premium_percent }}%</template>
@@ -158,7 +158,7 @@
         <div class="field-row">
           <div class="field">
             <label>{{ t('admin.weight') }} *</label>
-            <InputNumber v-model="form.weight" :min="0.001" :min-fraction-digits="3" suffix=" oz t" />
+            <InputNumber v-model="form.weight" :min="0.001" :min-fraction-digits="3" suffix=" toz" />
           </div>
           <div class="field">
             <label>{{ t('admin.laborCost') }}</label>

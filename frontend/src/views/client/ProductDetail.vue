@@ -47,7 +47,7 @@
           <div class="meta-list">
             <div class="meta-row">
               <span class="meta-label">{{ t('product.weight') }}</span>
-              <span>{{ product.weight }} oz t</span>
+              <span>{{ product.weight }} toz</span>
             </div>
             <div v-if="product.product_type === 'in_stock'" class="meta-row">
               <span class="meta-label">{{ t('product.stockQty') }}</span>

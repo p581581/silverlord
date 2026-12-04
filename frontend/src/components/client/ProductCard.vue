@@ -23,7 +23,7 @@
       <p class="product-desc">{{ product.description }}</p>
 
       <div class="product-meta">
-        <span>{{ t('product.weight') }}: {{ product.weight }} oz t</span>
+        <span>{{ t('product.weight') }}: {{ product.weight }} toz</span>
         <span v-if="product.product_type === 'in_stock' && product.stock_qty === 0" class="out-of-stock">
           {{ t('product.insufficientStock') }}
         </span>
