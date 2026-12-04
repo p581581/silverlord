@@ -318,7 +318,15 @@ async function placeOrder() {
   flex-direction: column;
   gap: 0.75rem;
 }
-.price-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; color: #555; }
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Match the product column's 1rem inset inside the 1.5rem footer. */
+  margin-inline-start: -0.5rem;
+  font-size: 0.95rem;
+  color: #555;
+}
 .total-display { font-size: 1.15rem; font-weight: 600; color: #1a1a2e; border-top: 1px solid #eee; padding-top: 0.5rem; margin-top: 0.25rem; }
 .total-display strong { color: #c0392b; font-size: 1.4rem; }
 .countdown-hint { font-size: 0.85rem; color: #e67e22; }
