@@ -353,7 +353,6 @@ function addToCart() {
   font-family: var(--site-thin);
   font-size: 2rem;
   font-weight: 100;
-  -webkit-text-stroke: 0.008em currentColor;
   color: #0f172a;
 }
 

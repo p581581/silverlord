@@ -49,3 +49,21 @@ body {
 button, input, select, textarea {
   font-family: var(--site-type), Arial, sans-serif;
 }
+
+/* Scope at the body so menus and dialogs rendered outside #app match their page. */
+:where(body:has(#app > .interior-page)) {
+  & * {
+    -webkit-text-stroke-width: var(--interior-text-stroke, 0.03em);
+  }
+
+  & :where(h1, h2, h3, h4, h5, h6, strong, .p-dialog-title, .price-value, .total-value) {
+    --interior-text-stroke: 0.034em;
+  }
+
+  & :where(.ticker-live-text, .ticker-rate, .ticker-val) {
+    --interior-text-stroke: 0.032em;
+  }
+
+  & .brand-wordmark { --interior-text-stroke: 0.013em; }
+  & .pi { --interior-text-stroke: 0px; }
+}

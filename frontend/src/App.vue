@@ -1,5 +1,5 @@
 <template>
-  <RouterView />
+  <RouterView :class="{ 'interior-page': $route.path !== '/' }" />
   <Toast />
 </template>
 
