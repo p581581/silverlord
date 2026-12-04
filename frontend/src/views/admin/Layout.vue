@@ -31,7 +31,9 @@
           :options="localeOptions"
           option-label="label"
           option-value="value"
-          class="w-full mb-2"
+          class="language-select w-full mb-2"
+          overlay-class="language-options"
+          aria-label="語言 / Language"
           @change="onLocaleChange"
         />
         <Button
