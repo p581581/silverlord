@@ -329,7 +329,7 @@ async function placeOrder() {
 }
 .total-display { font-size: 1.15rem; font-weight: 600; color: #1a1a2e; border-top: 1px solid #eee; padding-top: 0.5rem; margin-top: 0.25rem; }
 .total-display strong { color: #c0392b; font-size: 1.4rem; }
-.countdown-hint { font-size: 0.85rem; color: #e67e22; }
+.countdown-hint { text-align: end; font-size: 0.85rem; color: #e67e22; }
 .actions { display: flex; justify-content: flex-end; gap: 1rem; }
 
 .success-box {
