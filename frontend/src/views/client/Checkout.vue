@@ -110,15 +110,15 @@
               </RouterLink>
             </template>
           </Column>
-          <Column :header="t('cart.quantity')">
+          <Column :header="t('cart.quantity')" class="quantity-column">
             <template #body="{ data }">{{ data.quantity }}</template>
           </Column>
           <Column :header="t('cart.unitPrice')">
-            <template #body="{ data }">NT$ {{ data.unit_price.toLocaleString() }}</template>
+            <template #body="{ data }">{{ data.unit_price.toLocaleString() }}</template>
           </Column>
           <Column :header="t('cart.subtotal')">
             <template #body="{ data }">
-              NT$ {{ (data.unit_price * data.quantity).toLocaleString() }}
+              {{ (data.unit_price * data.quantity).toLocaleString() }}
             </template>
           </Column>
         </DataTable>
@@ -126,11 +126,11 @@
         <div class="checkout-footer">
           <div class="price-row">
             <span>{{ t('checkout.subtotal') }}</span>
-            <span>NT$ {{ cartStore.total.toLocaleString() }}</span>
+            <span>{{ cartStore.total.toLocaleString() }}</span>
           </div>
           <div class="price-row">
             <span>{{ t('checkout.shipFee') }}</span>
-            <span>{{ currentShipFee > 0 ? 'NT$ ' + currentShipFee.toLocaleString() : t('checkout.shipFreeText') }}</span>
+            <span>{{ currentShipFee > 0 ? currentShipFee.toLocaleString() : t('checkout.shipFreeText') }}</span>
           </div>
           <div class="price-row total-display">
             <span>{{ t('checkout.grandTotal') }}</span>
@@ -285,8 +285,10 @@ async function placeOrder() {
 .form-row { display: flex; gap: 1rem; }
 .form-row .form-field { flex: 1; }
 .required { color: #e74c3c; margin-left: 2px; }
-.product-link { color: #1a1a2e; font-weight: 500; text-decoration: none; }
+.product-link { display: inline-block; line-height: 1.4; overflow-wrap: anywhere; color: #1a1a2e; font-weight: 500; text-decoration: none; }
 .product-link:hover { color: #0f3460; text-decoration: underline; }
+:deep(.quantity-column) { text-align: center; white-space: nowrap; }
+:deep(.quantity-column .p-datatable-column-header-content) { justify-content: center; }
 
 .ship-options { display: flex; gap: 0.75rem; }
 .ship-option {
