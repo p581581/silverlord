@@ -44,7 +44,7 @@
     </section> -->
 
     <!-- Products Section -->
-    <section id="products" class="products-section">
+    <section id="products" ref="productsSection" class="products-section">
       <div class="section-inner">
         <div class="products-header">
           <div>
@@ -57,13 +57,18 @@
           </div>
         </div>
 
-        <div v-if="loading" class="center-msg">
+        <div v-if="loading && !products.length" class="center-msg">
           <ProgressSpinner />
         </div>
         <div v-else-if="error" class="center-msg error-msg">{{ error }}</div>
         <div v-else-if="products.length === 0" class="center-msg">目前沒有上架商品</div>
         <div v-else class="product-grid">
-          <ProductCard v-for="product in products" :key="product.id" :product="product" />
+          <ProductCard
+            v-for="product in products"
+            :key="product.id"
+            :product="product"
+            :data-in-stock="product.product_type === 'in_stock' && product.stock_qty > 0"
+          />
         </div>
       </div>
     </section>
@@ -78,7 +83,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { useScrollTop } from '@/composables/useScrollTop'
 import { useI18n } from 'vue-i18n'
 import ProgressSpinner from 'primevue/progressspinner'
@@ -101,6 +106,7 @@ const bannerUrl = ref(FALLBACK_BANNER)
 const heroBgStyle = computed(() => ({ backgroundImage: `url('${bannerUrl.value}')` }))
 
 const products = ref<any[]>([])
+const productsSection = ref<HTMLElement | null>(null)
 const loading = ref(false)
 const error = ref('')
 
@@ -120,16 +126,33 @@ async function fetchProducts() {
   }
 }
 
-function scrollToProducts() {
-  document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })
+let productRequest: Promise<void> | undefined
+function refreshProducts() {
+  productRequest ??= fetchProducts().finally(() => { productRequest = undefined })
+}
+
+async function scrollToProducts() {
+  // Match the single-card layout, including phones held in landscape.
+  const mobile = window.matchMedia('(max-width: 640px), (pointer: coarse) and (max-width: 60rem) and (max-height: 32rem)').matches
+  if (mobile && productRequest) {
+    await productRequest
+    await nextTick()
+  }
+
+  const section = productsSection.value
+  if (!section) return
+  const card = mobile ? section.querySelector<HTMLElement>('[data-in-stock="true"]') : null
+  const target = card ?? section
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  target.scrollIntoView({ block: 'start', behavior: reducedMotion ? 'instant' : 'smooth' })
 }
 
 let productTimer: ReturnType<typeof setInterval>
 
 onMounted(async () => {
   priceStore.startAutoRefresh()
-  fetchProducts()
-  productTimer = setInterval(fetchProducts, 60_000)
+  refreshProducts()
+  productTimer = setInterval(refreshProducts, 60_000)
   try {
     const res = await api.get('/api/v1/site-config')
     const { banner_url, banner_custom_url } = res.data
