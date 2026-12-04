@@ -141,6 +141,7 @@
           </div>
           <div class="actions">
             <Button
+              class="back-to-cart"
               :label="t('cart.title')"
               icon="pi pi-arrow-left"
               text
@@ -314,6 +315,7 @@ async function placeOrder() {
   background: white;
   border-radius: 12px;
   padding: 1.5rem;
+  padding-inline-start: 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -322,15 +324,14 @@ async function placeOrder() {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  /* Match the product column's 1rem inset inside the 1.5rem footer. */
-  margin-inline-start: -0.5rem;
   font-size: 0.95rem;
   color: #555;
 }
 .total-display { font-size: 1.15rem; font-weight: 600; color: #1a1a2e; border-top: 1px solid #eee; padding-top: 0.5rem; margin-top: 0.25rem; }
 .total-display strong { color: #c0392b; font-size: 1.4rem; }
 .countdown-hint { text-align: end; font-size: 0.85rem; color: #e67e22; }
-.actions { display: flex; justify-content: flex-end; gap: 1rem; }
+.actions { display: flex; justify-content: space-between; gap: 1rem; }
+.back-to-cart { padding-inline-start: 0; border-inline-start-width: 0; }
 
 .success-box {
   display: flex;
