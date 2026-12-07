@@ -256,6 +256,7 @@ onMounted(() => {
 .nav-link {
   color: #94a3b8;
   font-size: 0.9rem;
+  line-height: 1.4;
   font-weight: 500;
   padding: 0.4rem 0.75rem;
   border-radius: 6px;
