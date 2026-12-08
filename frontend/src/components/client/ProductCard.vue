@@ -259,22 +259,24 @@ function addToCart() {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  align-items: center;
+  align-items: stretch;
   margin-bottom: 0.75rem;
+}
+.cart-row > * {
+  box-sizing: border-box;
+  min-height: 2.375rem;
 }
 .cart-row.disabled { opacity: 0.45; pointer-events: none; }
 
 
 .add-btn {
   flex: 1 1 max-content;
-  box-sizing: border-box;
   max-width: 100%;
   background: var(--charcoal);
   color: white;
   border: none;
   border-radius: 8px;
   padding: 0.45rem 0.85rem;
-  min-height: 2.2rem;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
@@ -334,7 +336,7 @@ function addToCart() {
   .product-name { margin-top: 0; overflow-wrap: anywhere; }
   .product-desc { margin-top: 0; min-height: 0; }
   .countdown-bar { margin-top: 0; }
-  .add-btn { min-height: 2.75rem; }
+  .cart-row > * { min-height: 2.75rem; }
 }
 
 @media (pointer: coarse) and (min-width: 31rem) and (max-width: 60rem) and (max-height: 32rem) and (orientation: landscape) {

@@ -61,7 +61,7 @@ function step(delta: number) {
 <style scoped>
 .qty-control {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   border: 1.5px solid #e2e8f0;
   border-radius: 8px;
   overflow: hidden;
@@ -73,7 +73,7 @@ function step(delta: number) {
   background: none;
   border: none;
   width: 2rem;
-  height: 2.2rem;
+  min-height: 2.2rem;
   color: #475569;
   cursor: pointer;
   display: flex;
@@ -97,7 +97,7 @@ function step(delta: number) {
   outline: none;
   box-shadow: none;
   padding: 0;
-  height: 2.2rem;
+  min-height: 2.2rem;
   -moz-appearance: textfield;
 }
 .qty-input::-webkit-outer-spin-button,
