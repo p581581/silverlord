@@ -376,12 +376,13 @@ onUnmounted(() => {
 }
 
 .products-header {
+  --intro-spacing: 1.75rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-block: 2.5rem;
-  gap: 1rem;
+  padding-block: var(--intro-spacing) 2.5rem;
+  gap: var(--intro-spacing);
 }
 
 .products-title {
