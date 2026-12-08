@@ -377,10 +377,10 @@ onUnmounted(() => {
 
 .products-header {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   margin-bottom: 2.5rem;
-  flex-wrap: wrap;
   gap: 1rem;
 }
 
@@ -394,6 +394,7 @@ onUnmounted(() => {
 }
 
 .products-sub {
+  margin: 0;
   font-family: var(--site-body);
   font-style: italic;
   color: #64748b;
@@ -422,9 +423,6 @@ onUnmounted(() => {
 
 @media (max-width: 640px) {
   .products-header {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
     gap: 0.75rem;
     margin-bottom: 1.5rem;
   }
