@@ -288,6 +288,12 @@ function formatDate(iso: string) {
   margin-bottom: 1.5rem;
 }
 
+.page-title:lang(zh) {
+  font-family: 'Storefront TC Thin', var(--site-thin);
+  font-weight: 100;
+  --site-text-stroke: 0.018em;
+}
+
 .search-row {
   display: flex;
   gap: 0.75rem;

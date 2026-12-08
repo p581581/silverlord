@@ -31,6 +31,13 @@
   unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF01-FF65, U+20000-323AF;
 }
 
+@font-face {
+  font-family: 'Storefront TC Thin';
+  src: url('./drawer-sans-thin.woff') format('woff');
+  font-weight: 100;
+  font-display: swap;
+}
+
 :root {
   --site-type: 'Line Latin', 'Line Han', 'TC Thin', 'TC Thin Additional';
   --site-display: var(--site-type), 'Playfair Display', Georgia, serif;

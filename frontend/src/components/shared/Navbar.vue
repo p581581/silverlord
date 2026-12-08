@@ -539,18 +539,11 @@ body:has(.nav-wrapper) {
   padding: 0 0.25rem max(1.5rem, env(safe-area-inset-bottom)) 0.875rem;
 }
 
-@font-face {
-  font-family: 'Drawer Sans Thin';
-  src: url('@/assets/fonts/drawer-sans-thin.woff') format('woff');
-  font-weight: 100;
-  font-display: swap;
-}
-
 .nav-drawer .drawer-link,
 .nav-drawer .drawer-badge,
 .nav-drawer .p-select-label,
 .drawer-language-options .p-select-option-label {
-  font-family: var(--site-type), 'Drawer Sans Thin', 'PingFang TC', sans-serif;
+  font-family: var(--site-type), 'Storefront TC Thin', 'PingFang TC', sans-serif;
   font-weight: 100;
 }
 
