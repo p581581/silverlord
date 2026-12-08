@@ -447,7 +447,7 @@ async function testTelegram() {
   font-weight: 500;
 }
 .priority-tag.active {
-  background: #1a1a2e;
+  background: var(--charcoal);
   color: white;
 }
 

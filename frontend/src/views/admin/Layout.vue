@@ -91,7 +91,7 @@ function logout() {
 }
 .sidebar {
   width: 220px;
-  background: #1a1a2e;
+  background: var(--charcoal);
   color: white;
   display: flex;
   flex-direction: column;
@@ -143,7 +143,7 @@ function logout() {
 }
 .nav-item:hover,
 .nav-item.router-link-active {
-  background: #0f3460;
+  background: var(--charcoal-700);
   color: white;
 }
 .sidebar-footer {

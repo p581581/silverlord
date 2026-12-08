@@ -308,7 +308,7 @@ async function placeOrder() {
   transition: all 0.15s;
 }
 .ship-option:hover { border-color: #aaa; color: #333; }
-.ship-option.active { border-color: #1a1a2e; background: #1a1a2e; color: white; }
+.ship-option.active { border-color: var(--charcoal); background: var(--charcoal); color: white; }
 .ship-option .pi { font-size: 1.1rem; }
 
 .checkout-footer {
