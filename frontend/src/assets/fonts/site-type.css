@@ -16,6 +16,26 @@
 
 :root {
   --site-type: 'Noto Sans TC', 'Noto Sans TC Extended', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  /* Optical weights matched to the live site's thin text at its UI sizes. */
+  --weight-body: 310;
+  --weight-medium: 315;
+  --weight-semibold: 320;
+  --weight-bold: 330;
+  --weight-heading: 340;
+  --weight-strong: 350;
+  --weight-price: 220;
+  --weight-total: 280;
+}
+
+/* Include overlays mounted outside the homepage component. */
+:root:has(#app .hero-title) {
+  --weight-body: 100;
+  --weight-medium: 125;
+  --weight-semibold: 130;
+  --weight-bold: 140;
+  --weight-heading: 160;
+  --weight-strong: 180;
+  --weight-price: 100;
 }
 
 body, button, input, select, textarea, code, pre, kbd, samp {
@@ -24,13 +44,13 @@ body, button, input, select, textarea, code, pre, kbd, samp {
 
 body, button, input, select, textarea,
 .p-select .p-select-label, .p-select-list .p-select-option, .p-datatable-thead .p-datatable-header-cell {
-  font-weight: 300;
+  font-weight: var(--weight-body);
 }
 
 :where(h1, h2, h3, h4, h5, h6, th, b, strong) {
-  font-weight: 600;
+  font-weight: var(--weight-bold);
 }
 
 .catalog-heading {
-  font-weight: 500;
+  font-weight: 320;
 }

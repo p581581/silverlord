@@ -284,12 +284,13 @@ function formatDate(iso: string) {
 
 .page-title {
   font-size: 1.4rem;
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   margin-bottom: 1.5rem;
 }
 
 .page-title:lang(zh) {
   font-weight: 100;
+  -webkit-text-stroke-width: 0.018em;
 }
 
 .search-row {
@@ -410,20 +411,20 @@ function formatDate(iso: string) {
 
 .order-no {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   color: #2c3e50;
   user-select: all;
 }
 
 .locked-price {
   font-size: 1.2rem;
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   color: #c0392b;
 }
 
 .items-title {
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: var(--weight-semibold);
   margin-bottom: 0.75rem;
 }
 
@@ -445,7 +446,7 @@ function formatDate(iso: string) {
 
 .total-row {
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: var(--weight-semibold);
   color: #1a1a2e;
   border-top: 1px solid #eee;
   padding-top: 0.5rem;
@@ -455,7 +456,7 @@ function formatDate(iso: string) {
 .total-row strong {
   color: #c0392b;
   font-size: 1.1rem;
-  font-weight: 800;
+  font-weight: var(--weight-total);
 }
 
 .item-thumb {
@@ -468,7 +469,7 @@ function formatDate(iso: string) {
 
 .product-link {
   color: #1a1a2e;
-  font-weight: 400;
+  font-weight: var(--weight-medium);
   text-decoration: none;
 }
 
@@ -489,7 +490,7 @@ function formatDate(iso: string) {
 .remit-header {
   font-family: var(--site-type);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: var(--weight-semibold);
   color: #0f172a;
   display: flex;
   align-items: center;
@@ -520,7 +521,7 @@ function formatDate(iso: string) {
   align-items: center;
   gap: 0.5rem;
   color: #15803d;
-  font-weight: 500;
+  font-weight: var(--weight-semibold);
   font-size: 0.95rem;
 }
 

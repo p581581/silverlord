@@ -89,7 +89,7 @@ function step(delta: number) {
   width: 2.5rem;
   min-width: 2.5rem;
   text-align: center;
-  font-weight: 600;
+  font-weight: var(--weight-quantity, var(--weight-price));
   font-size: 0.9rem;
   color: #0f172a;
   background: transparent;

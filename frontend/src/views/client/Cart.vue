@@ -167,7 +167,7 @@ function refreshCart() {
 
 .page-title {
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: var(--weight-heading);
   color: #0f172a;
   margin-bottom: 2rem;
   display: flex;
@@ -196,7 +196,7 @@ function refreshCart() {
 
 .empty-cart h3 {
   font-size: 1.2rem;
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   color: #475569;
 }
 
@@ -297,7 +297,7 @@ function refreshCart() {
 
 .item-name {
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   color: #0f172a;
   text-decoration: none;
   transition: color 0.15s;
@@ -343,7 +343,7 @@ function refreshCart() {
 
 .item-subtotal {
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: var(--weight-heading);
   color: #0f172a;
 }
 
@@ -359,7 +359,7 @@ function refreshCart() {
 
 .summary-title {
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--charcoal-800);
   margin-bottom: 1.25rem;
@@ -391,12 +391,12 @@ function refreshCart() {
   padding-top: 1rem;
   margin-bottom: 1.5rem;
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: var(--weight-semibold);
 }
 
 .total-value {
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: var(--weight-total);
   color: white;
 }
 
@@ -406,7 +406,7 @@ function refreshCart() {
   border-radius: 10px !important;
   padding: 0.85rem !important;
   font-size: 1rem !important;
-  font-weight: 600 !important;
+  font-weight: var(--weight-bold) !important;
 }
 
 .secure-note {

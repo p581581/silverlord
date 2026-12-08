@@ -311,7 +311,7 @@ onUnmounted(() => {
   font-family: var(--site-type);
   font-size: clamp(1.3rem, 2.5vw, 1.75rem);
   font-style: italic;
-  font-weight: 400;
+  font-weight: var(--weight-medium);
   color: #0f172a;
   line-height: 1.55;
   margin: 0 0 1.5rem;
@@ -349,7 +349,7 @@ onUnmounted(() => {
 .stat-value {
   font-family: var(--site-type);
   font-size: 1.4rem;
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   color: #0f172a;
   letter-spacing: 0.04em;
 }
@@ -387,6 +387,7 @@ onUnmounted(() => {
 .products-title {
   font-family: var(--site-type);
   font-size: 1.9rem;
+  font-weight: 180;
   color: #0f172a;
   margin: 0 0 0.35rem;
   letter-spacing: 0.02em;
@@ -416,7 +417,7 @@ onUnmounted(() => {
 }
 
 .price-badge-countdown {
-  font-weight: 600;
+  font-weight: var(--weight-price);
   font-family: var(--site-type);
 }
 
@@ -428,6 +429,7 @@ onUnmounted(() => {
 
   .products-title {
     font-size: 1.625rem;
+    font-weight: 240;
     margin: 0;
   }
 

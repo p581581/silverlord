@@ -25,18 +25,18 @@ app.use(PrimeVue, {
   theme: {
     preset: definePreset(Aura, {
       semantic: {
-        list: { optionGroup: { fontWeight: '500' } },
+        list: { optionGroup: { fontWeight: 'var(--weight-semibold)' } },
       },
       components: {
-        button: { root: { label: { fontWeight: '400' } } },
-        datatable: { columnTitle: { fontWeight: '500' }, columnFooter: { fontWeight: '500' } },
-        datepicker: { title: { fontWeight: '400' }, weekDay: { fontWeight: '400' } },
-        dialog: { title: { fontWeight: '500' } },
-        drawer: { title: { fontWeight: '500' } },
-        message: { text: { fontWeight: '400' } },
-        progressbar: { label: { fontWeight: '500' } },
-        tag: { root: { fontWeight: '600' } },
-        toast: { summary: { fontWeight: '400' }, detail: { fontWeight: '400' } },
+        button: { root: { label: { fontWeight: 'var(--weight-medium)' } } },
+        datatable: { columnTitle: { fontWeight: 'var(--weight-semibold)' }, columnFooter: { fontWeight: 'var(--weight-semibold)' } },
+        datepicker: { title: { fontWeight: 'var(--weight-medium)' }, weekDay: { fontWeight: 'var(--weight-medium)' } },
+        dialog: { title: { fontWeight: 'var(--weight-semibold)' } },
+        drawer: { title: { fontWeight: 'var(--weight-semibold)' } },
+        message: { text: { fontWeight: 'var(--weight-medium)' } },
+        progressbar: { label: { fontWeight: 'var(--weight-semibold)' } },
+        tag: { root: { fontWeight: 'var(--weight-bold)' } },
+        toast: { summary: { fontWeight: 'var(--weight-medium)' }, detail: { fontWeight: 'var(--weight-medium)' } },
       },
     }),
     options: { darkModeSelector: '.dark' },

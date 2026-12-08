@@ -639,19 +639,19 @@ onMounted(fetchProducts)
 .product-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; }
 :deep(.product-draggable-row) { cursor: grab; user-select: none; }
 :deep(.product-draggable-row:active) { cursor: grabbing; }
-.price-tag { color: #c0392b; font-weight: 500; }
-.stock-zero { color: #e74c3c; font-weight: 600; }
+.price-tag { color: #c0392b; font-weight: var(--weight-price); }
+.stock-zero { color: #e74c3c; font-weight: var(--weight-bold); }
 .text-muted { color: #aaa; }
 .actions-header, .action-btns { display: grid; grid-template-columns: repeat(4, 2rem); gap: 0.25rem; align-items: center; }
-.actions-header > span { grid-column: span 3; white-space: nowrap; font-weight: 500; }
+.actions-header > span { grid-column: span 3; white-space: nowrap; font-weight: var(--weight-semibold); }
 .actions-header :deep(.p-button), .action-btns :deep(.p-button) { width: 2rem; height: 2rem; padding: 0; }
 .product-add-btn { color: #1a1a2e; }
 .dialog-form { display: flex; flex-direction: column; gap: 1rem; }
 .field { display: flex; flex-direction: column; gap: 0.4rem; }
-.field label { font-weight: 500; font-size: 0.85rem; }
+.field label { font-weight: var(--weight-semibold); font-size: 0.85rem; }
 .field-row { display: flex; gap: 1rem; flex-wrap: wrap; }
 .field-check { display: flex; align-items: center; gap: 0.5rem; }
-.field-hint { font-size: 0.78rem; color: #999; font-weight: 300; margin-left: 0.4rem; }
+.field-hint { font-size: 0.78rem; color: #999; font-weight: var(--weight-body); margin-left: 0.4rem; }
 .image-slots { display: flex; gap: 1rem; flex-wrap: wrap; }
 .image-slot { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
 .slot-preview {
@@ -695,7 +695,7 @@ onMounted(fetchProducts)
   border: 2px solid #e0e0e0;
   border-radius: 10px;
   cursor: pointer;
-  font-weight: 500;
+  font-weight: var(--weight-semibold);
   color: #666;
   background: white;
   transition: all 0.15s;
@@ -704,7 +704,7 @@ onMounted(fetchProducts)
 .type-option.active { border-color: var(--charcoal); background: var(--charcoal); color: white; }
 
 .stock-modal { display: flex; flex-direction: column; gap: 1rem; padding: 0.5rem 0; }
-.stock-product-name { font-weight: 500; font-size: 1rem; color: #1a1a2e; margin: 0; }
+.stock-product-name { font-weight: var(--weight-semibold); font-size: 1rem; color: #1a1a2e; margin: 0; }
 
 .crop-layout {
   display: grid;

@@ -179,7 +179,7 @@ function addToCart() {
   top: 12px;
   left: 12px;
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   padding: 4px 12px;
   border-radius: 9999px;
   pointer-events: none;
@@ -231,7 +231,7 @@ function addToCart() {
   gap: 0.15rem;
   margin-bottom: 0.65rem;
 }
-.out-of-stock { color: #ef4444; font-weight: 500; }
+.out-of-stock { color: #ef4444; font-weight: var(--weight-semibold); }
 .arrival { color: #3b82f6; }
 
 /* Price */
@@ -244,7 +244,7 @@ function addToCart() {
 .price-label,
 .price-value {
   font-family: var(--site-type);
-  font-weight: 100;
+  font-weight: var(--weight-price);
 }
 .price-label { font-size: 0.85rem; color: #475569; letter-spacing: 0.03em; }
 .price-value { font-size: 1.55rem; color: #0f172a; line-height: 1; }
@@ -278,7 +278,7 @@ function addToCart() {
   border-radius: 8px;
   padding: 0.45rem 0.85rem;
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -292,6 +292,18 @@ function addToCart() {
 /* Countdown */
 .countdown-bar { margin-top: auto; }
 .countdown-progress { height: 3px !important; }
+
+@media (max-width: 640px) {
+  .product-card {
+    --weight-body: 310;
+    --weight-semibold: 310;
+    --weight-bold: 315;
+    --weight-price: 220;
+    --weight-quantity: 110;
+    font-weight: var(--weight-body);
+  }
+  .product-meta { font-weight: 260; }
+}
 
 @media (max-width: 640px), (pointer: coarse) and (max-width: 60rem) and (max-height: 32rem) {
   .product-card {

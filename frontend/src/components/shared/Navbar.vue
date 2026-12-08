@@ -188,7 +188,7 @@ onMounted(() => {
   align-items: center;
   gap: 0.4rem;
   color: #e2e8f0;
-  font-weight: 500;
+  font-weight: var(--weight-body);
   font-family: var(--site-type);
   white-space: nowrap;
 }
@@ -218,7 +218,12 @@ onMounted(() => {
 
 .ticker-val {
   color: #f8fafc;
-  font-weight: 600;
+  font-weight: var(--weight-price);
+}
+
+@media (max-width: 640px) {
+  .ticker-live { font-weight: 330; }
+  .ticker-val { font-weight: 270; }
 }
 
 /* ── Navbar ── */
@@ -257,7 +262,7 @@ onMounted(() => {
   color: #94a3b8;
   font-size: 0.9rem;
   line-height: 1.4;
-  font-weight: 400;
+  font-weight: var(--weight-medium);
   padding: 0.4rem 0.75rem;
   border-radius: 6px;
   transition: color 0.15s, background 0.15s;
@@ -273,7 +278,7 @@ onMounted(() => {
 
 .nav-link.active {
   color: #fff;
-  font-weight: 500;
+  font-weight: var(--weight-semibold);
 }
 
 .nav-link.active::after {
@@ -313,7 +318,7 @@ onMounted(() => {
   background: #ef4444;
   color: white;
   font-size: 0.6rem;
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   border-radius: 9999px;
   min-width: 1.1rem;
   height: 1.1rem;

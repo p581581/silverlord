@@ -90,7 +90,7 @@ const year = new Date().getFullYear()
   font-family: var(--site-type);
   color: #f1f5f9;
   font-size: 1.05rem;
-  font-weight: 500;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.04em;
   margin-bottom: 1.25rem;
   display: flex;
@@ -142,7 +142,7 @@ const year = new Date().getFullYear()
 
 .red {
   color: #f87171;
-  font-weight: 500;
+  font-weight: var(--weight-semibold);
 }
 
 /* LINE */

@@ -14,7 +14,7 @@
 
   font-family: var(--font-ui);
   line-height: 1.6;
-  font-weight: 300;
+  font-weight: var(--weight-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -42,7 +42,7 @@ a { text-decoration: none; color: inherit; }
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: var(--weight-bold);
 }
 
 p { margin: 0; }
