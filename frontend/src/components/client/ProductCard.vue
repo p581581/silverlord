@@ -18,7 +18,7 @@
     <!-- 資訊區 -->
     <div class="product-body">
       <RouterLink :to="`/products/${product.id}`" class="product-name-link">
-        <h3 class="product-name">{{ product.name }}</h3>
+        <h3 class="product-name catalog-heading">{{ product.name }}</h3>
       </RouterLink>
       <p class="product-desc">{{ product.description }}</p>
 
@@ -202,7 +202,6 @@ function addToCart() {
 .product-name {
   font-family: var(--site-display);
   font-size: 1.05rem;
-  font-weight: 600;
   color: #0f172a;
   margin-bottom: 0.35rem;
   line-height: 1.4;
@@ -248,7 +247,7 @@ function addToCart() {
   font-weight: 100;
 }
 .price-label { font-size: 0.85rem; color: #475569; letter-spacing: 0.03em; }
-.price-value { font-size: 1.55rem; color: #0f172a; line-height: 1; -webkit-text-stroke: 0.008em currentColor; }
+.price-value { font-size: 1.55rem; color: #0f172a; line-height: 1; --site-text-stroke: 0.016em; }
 .price-row.flash { animation: flash-price 0.8s ease; }
 @keyframes flash-price {
   30% { background: #fef9c3; border-radius: 6px; }
@@ -293,14 +292,8 @@ function addToCart() {
 .countdown-progress { height: 3px !important; }
 
 @media (max-width: 640px) {
-  .product-name, .price-value {
-    -webkit-text-stroke: 0.034em currentColor;
-  }
-  .product-desc, .product-meta, .price-label, .type-badge, .add-btn,
-  .product-card :deep(.qty-input) {
-    -webkit-text-stroke: 0.03em currentColor;
-  }
-  .product-card :deep(.pi) { -webkit-text-stroke: 0; }
+  .product-card { --site-text-stroke: 0.036em; }
+  .price-value { --site-text-stroke: 0.04em; }
 }
 
 @media (max-width: 640px), (pointer: coarse) and (max-width: 60rem) and (max-height: 32rem) {

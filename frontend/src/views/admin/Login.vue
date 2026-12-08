@@ -115,7 +115,6 @@ async function submit() {
 
 .login-header h1 {
   font-size: 1.125rem;
-  -webkit-text-stroke: 0.013em currentColor;
   margin: 0.5rem 0 0;
 }
 
@@ -130,13 +129,6 @@ async function submit() {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.login-header p,
-.login-form :deep(.p-button-label),
-.login-password :deep(.login-password-input),
-.locale-row :deep(.p-select-label) {
-  -webkit-text-stroke: 0.03em currentColor;
 }
 
 .field {

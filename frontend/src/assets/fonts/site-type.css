@@ -36,6 +36,7 @@
   --site-display: var(--site-type), 'Playfair Display', Georgia, serif;
   --site-body: var(--site-type), 'EB Garamond', Georgia, serif;
   --site-thin: var(--site-type), sans-serif;
+  --site-text-stroke: 0.014em;
 }
 
 :root:lang(ja) {
@@ -50,20 +51,28 @@ button, input, select, textarea {
   font-family: var(--site-type), Arial, sans-serif;
 }
 
-/* Scope at the body so menus and dialogs rendered outside #app match their page. */
-:where(body:has(#app > .interior-page)) {
-  & * {
-    -webkit-text-stroke-width: var(--interior-text-stroke, 0.03em);
-  }
+:where(body, body *) {
+  -webkit-text-stroke-width: var(--site-text-stroke);
+}
 
+/* Menus and dialogs rendered outside #app follow the current page. */
+:where(body:has(#app > .interior-page)) {
+  --site-text-stroke: 0.036em;
   & :where(h1, h2, h3, h4, h5, h6, strong, .p-dialog-title, .price-value, .total-value) {
-    --interior-text-stroke: 0.034em;
+    --site-text-stroke: 0.04em;
   }
 
   & :where(.ticker-live-text, .ticker-rate, .ticker-val) {
-    --interior-text-stroke: 0.032em;
+    --site-text-stroke: 0.038em;
   }
+}
 
-  & .brand-wordmark { --interior-text-stroke: 0.013em; }
-  & .pi { --interior-text-stroke: 0px; }
+:where(.pi) {
+  -webkit-text-stroke-width: 0;
+}
+
+.catalog-heading {
+  font-weight: 600;
+  /* Keep the same stroke on the section title and the smaller card titles. */
+  -webkit-text-stroke-width: 0.042rem;
 }

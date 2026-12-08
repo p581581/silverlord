@@ -629,8 +629,6 @@ onMounted(fetchProducts)
 
 <style scoped>
 .products-page { margin-top: 3rem; }
-.section-card :deep(table) { -webkit-text-stroke: 0.03em currentColor; }
-.section-card :deep(.pi) { -webkit-text-stroke: 0; }
 .section-card :deep(.product-spec-column) { white-space: nowrap; }
 .section-card {
   background: white;

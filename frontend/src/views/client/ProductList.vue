@@ -48,7 +48,7 @@
       <div class="section-inner">
         <div class="products-header">
           <div>
-            <h2 class="products-title">熱銷白銀商品</h2>
+            <h2 class="products-title catalog-heading">熱銷白銀商品</h2>
             <p class="products-sub">實體白銀，掌握在手的真實財富</p>
           </div>
           <div v-if="priceStore.snapshot" class="price-badge">
@@ -262,7 +262,7 @@ onUnmounted(() => {
   font-size: 0.95rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  -webkit-text-stroke: 0.015em currentColor;
+  -webkit-text-stroke-width: 0.021em;
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
@@ -387,7 +387,6 @@ onUnmounted(() => {
 .products-title {
   font-family: var(--site-display);
   font-size: 1.9rem;
-  font-weight: 700;
   color: #0f172a;
   margin-bottom: 0.35rem;
   margin-top: .5rem;

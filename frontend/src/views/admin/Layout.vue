@@ -120,7 +120,6 @@ function logout() {
 }
 .sidebar-brand-text {
   font-size: 1.1rem;
-  -webkit-text-stroke: 0.013em currentColor;
   color: #f1f5f9;
   white-space: nowrap;
 }

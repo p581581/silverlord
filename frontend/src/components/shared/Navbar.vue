@@ -496,8 +496,7 @@ onMounted(() => {
 }
 
 @media (max-width: 640px) {
-  .ticker-live-text, .ticker-rate, .ticker-val { -webkit-text-stroke: 0.032em currentColor; }
-  .brand-text { -webkit-text-stroke: 0.013em currentColor; }
+  .ticker-live-text, .ticker-rate, .ticker-val { --site-text-stroke: 0.038em; }
 }
 
 @media (max-width: 22rem) {
