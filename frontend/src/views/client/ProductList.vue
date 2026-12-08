@@ -7,7 +7,7 @@
       <div class="hero-overlay" />
       <div class="hero-content">
         <h1 class="hero-title storefront-titling" lang="en">Master True Wealth</h1>
-        <button class="hero-cta storefront-titling" lang="en" @click="scrollToProducts">Explore</button>
+        <button class="hero-cta" lang="en" @click="scrollToProducts">Explore</button>
       </div>
     </section>
 
@@ -201,7 +201,6 @@ onUnmounted(() => {
 }
 
 .hero-content {
-  --site-text-stroke: 0;
   position: relative;
   z-index: 1;
   display: flex;
@@ -300,7 +299,7 @@ onUnmounted(() => {
 }
 
 .about-label {
-  font-family: var(--site-body);
+  font-family: var(--site-type);
   font-size: 0.8rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -309,7 +308,7 @@ onUnmounted(() => {
 }
 
 .about-quote {
-  font-family: var(--site-display);
+  font-family: var(--site-type);
   font-size: clamp(1.3rem, 2.5vw, 1.75rem);
   font-style: italic;
   font-weight: 500;
@@ -326,7 +325,7 @@ onUnmounted(() => {
 }
 
 .about-body {
-  font-family: var(--site-body);
+  font-family: var(--site-type);
   font-size: 1.1rem;
   color: #475569;
   line-height: 2;
@@ -348,7 +347,7 @@ onUnmounted(() => {
 }
 
 .stat-value {
-  font-family: var(--site-display);
+  font-family: var(--site-type);
   font-size: 1.4rem;
   font-weight: 700;
   color: #0f172a;
@@ -356,7 +355,7 @@ onUnmounted(() => {
 }
 
 .stat-label {
-  font-family: var(--site-body);
+  font-family: var(--site-type);
   font-size: 0.82rem;
   color: #94a3b8;
   letter-spacing: 0.08em;
@@ -386,7 +385,7 @@ onUnmounted(() => {
 }
 
 .products-title {
-  font-family: var(--site-display);
+  font-family: var(--site-type);
   font-size: 1.9rem;
   color: #0f172a;
   margin: 0 0 0.35rem;
@@ -395,7 +394,7 @@ onUnmounted(() => {
 
 .products-sub {
   margin: 0;
-  font-family: var(--site-body);
+  font-family: var(--site-type);
   font-style: italic;
   color: #64748b;
   font-size: 1.05rem;
@@ -418,7 +417,7 @@ onUnmounted(() => {
 
 .price-badge-countdown {
   font-weight: 700;
-  font-family: var(--site-type), monospace;
+  font-family: var(--site-type);
 }
 
 @media (max-width: 640px) {
@@ -428,7 +427,6 @@ onUnmounted(() => {
   }
 
   .products-title {
-    font-family: var(--site-type), 'Playfair Display', Georgia, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     font-size: 1.625rem;
     margin: 0;
   }

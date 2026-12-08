@@ -200,7 +200,7 @@ function addToCart() {
 
 .product-name-link { text-decoration: none; color: inherit; }
 .product-name {
-  font-family: var(--site-display);
+  font-family: var(--site-type);
   font-size: 1.05rem;
   color: #0f172a;
   margin-bottom: 0.35rem;
@@ -211,7 +211,7 @@ function addToCart() {
 .product-name-link:hover .product-name { color: #3d3529; }
 
 .product-desc {
-  font-family: var(--site-body);
+  font-family: var(--site-type);
   color: #64748b;
   font-size: 0.95rem;
   line-height: 1.65;
@@ -243,11 +243,11 @@ function addToCart() {
 }
 .price-label,
 .price-value {
-  font-family: var(--site-thin);
+  font-family: var(--site-type);
   font-weight: 100;
 }
 .price-label { font-size: 0.85rem; color: #475569; letter-spacing: 0.03em; }
-.price-value { font-size: 1.55rem; color: #0f172a; line-height: 1; --site-text-stroke: 0.016em; }
+.price-value { font-size: 1.55rem; color: #0f172a; line-height: 1; }
 .price-row.flash { animation: flash-price 0.8s ease; }
 @keyframes flash-price {
   30% { background: #fef9c3; border-radius: 6px; }
@@ -292,11 +292,6 @@ function addToCart() {
 /* Countdown */
 .countdown-bar { margin-top: auto; }
 .countdown-progress { height: 3px !important; }
-
-@media (max-width: 640px) {
-  .product-card { --site-text-stroke: 0.036em; }
-  .price-value { --site-text-stroke: 0.04em; }
-}
 
 @media (max-width: 640px), (pointer: coarse) and (max-width: 60rem) and (max-height: 32rem) {
   .product-card {

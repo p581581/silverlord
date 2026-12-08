@@ -165,7 +165,7 @@ onMounted(() => {
   min-width: 0;
   color: #94a3b8;
   font-size: 0.72rem;
-  font-family: var(--site-type), 'Courier New', monospace;
+  font-family: var(--site-type);
   letter-spacing: 0.02em;
   overflow: hidden;
 }
@@ -189,7 +189,7 @@ onMounted(() => {
   gap: 0.4rem;
   color: #e2e8f0;
   font-weight: 600;
-  font-family: var(--site-type), Inter, system-ui, sans-serif;
+  font-family: var(--site-type);
   white-space: nowrap;
 }
 
@@ -495,10 +495,6 @@ onMounted(() => {
   }
 }
 
-@media (max-width: 640px) {
-  .ticker-live-text, .ticker-rate, .ticker-val { --site-text-stroke: 0.038em; }
-}
-
 @media (max-width: 22rem) {
   .ticker-live-text { display: none; }
   .navbar-brand { gap: 0.35rem; }
@@ -543,7 +539,7 @@ body:has(.nav-wrapper) {
 .nav-drawer .drawer-badge,
 .nav-drawer .p-select-label,
 .drawer-language-options .p-select-option-label {
-  font-family: var(--site-type), 'Storefront TC Thin', 'PingFang TC', sans-serif;
+  font-family: var(--site-type);
   font-weight: 100;
 }
 

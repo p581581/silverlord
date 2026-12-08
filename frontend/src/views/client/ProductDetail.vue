@@ -301,7 +301,7 @@ function addToCart() {
 }
 
 .product-name {
-  font-family: var(--site-display);
+  font-family: var(--site-type);
   font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -310,7 +310,7 @@ function addToCart() {
 }
 
 .product-desc {
-  font-family: var(--site-body);
+  font-family: var(--site-type);
   font-size: 1.05rem;
   color: #64748b;
   line-height: 1.85;
@@ -350,7 +350,7 @@ function addToCart() {
 }
 
 .price-value {
-  font-family: var(--site-thin);
+  font-family: var(--site-type);
   font-size: 2rem;
   font-weight: 100;
   color: #0f172a;

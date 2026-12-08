@@ -289,9 +289,8 @@ function formatDate(iso: string) {
 }
 
 .page-title:lang(zh) {
-  font-family: 'Storefront TC Thin', var(--site-thin);
   font-weight: 100;
-  --site-text-stroke: 0.018em;
+  -webkit-text-stroke-width: 0.018em;
 }
 
 .search-row {
@@ -488,7 +487,7 @@ function formatDate(iso: string) {
 }
 
 .remit-header {
-  font-family: var(--site-display);
+  font-family: var(--site-type);
   font-size: 1rem;
   font-weight: 600;
   color: #0f172a;
@@ -499,7 +498,7 @@ function formatDate(iso: string) {
 }
 
 .remit-hint {
-  font-family: var(--site-body);
+  font-family: var(--site-type);
   font-size: 0.95rem;
   color: #64748b;
   margin-bottom: 1rem;

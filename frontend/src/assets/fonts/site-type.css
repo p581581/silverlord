@@ -1,85 +1,27 @@
+/* Keep interface text in the first download. Product and customer names can
+   use the remaining glyphs from the same variable typeface on demand. */
 @font-face {
-  font-family: 'Line Latin';
-  src: url('./line-latin.woff2') format('woff2');
+  font-family: 'Noto Sans TC';
+  src: url('./noto-sans-tc-ui.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
-  unicode-range: U+0020-007E;
 }
 
 @font-face {
-  font-family: 'Line Han';
-  src: url('./line-han.woff2') format('woff2');
+  font-family: 'Noto Sans TC Extended';
+  src: url('./noto-sans-tc-extended.woff2') format('woff2');
   font-weight: 100 900;
-  font-display: swap;
-  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF01-FF65, U+20000-323AF;
-}
-
-/* Traditional Chinese characters outside the original typeface. */
-@font-face {
-  font-family: 'TC Thin';
-  src: url('./tc-thin-common.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF01-FF65, U+20000-323AF;
-}
-
-@font-face {
-  font-family: 'TC Thin Additional';
-  src: url('./tc-thin-additional.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF01-FF65, U+20000-323AF;
-}
-
-@font-face {
-  font-family: 'Storefront TC Thin';
-  src: url('./drawer-sans-thin.woff') format('woff');
-  font-weight: 100;
   font-display: swap;
 }
 
 :root {
-  --site-type: 'Line Latin', 'Line Han', 'TC Thin', 'TC Thin Additional';
-  --site-display: var(--site-type), 'Playfair Display', Georgia, serif;
-  --site-body: var(--site-type), 'EB Garamond', Georgia, serif;
-  --site-thin: var(--site-type), sans-serif;
-  --site-text-stroke: 0.014em;
+  --site-type: 'Noto Sans TC', 'Noto Sans TC Extended', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
 }
 
-:root:lang(ja) {
-  --site-type: 'Line Latin';
-}
-
-body {
-  font-family: var(--site-type), 'Times New Roman', serif;
-}
-
-button, input, select, textarea {
-  font-family: var(--site-type), Arial, sans-serif;
-}
-
-:where(body, body *) {
-  -webkit-text-stroke-width: var(--site-text-stroke);
-}
-
-/* Menus and dialogs rendered outside #app follow the current page. */
-:where(body:has(#app > .interior-page)) {
-  --site-text-stroke: 0.036em;
-  & :where(h1, h2, h3, h4, h5, h6, strong, .p-dialog-title, .price-value, .total-value) {
-    --site-text-stroke: 0.04em;
-  }
-
-  & :where(.ticker-live-text, .ticker-rate, .ticker-val) {
-    --site-text-stroke: 0.038em;
-  }
-}
-
-:where(.pi) {
-  -webkit-text-stroke-width: 0;
+body, button, input, select, textarea, code, pre, kbd, samp {
+  font-family: var(--site-type);
 }
 
 .catalog-heading {
   font-weight: 600;
-  /* Keep the same stroke on the section title and the smaller card titles. */
-  -webkit-text-stroke-width: 0.042rem;
 }
