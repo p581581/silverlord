@@ -179,7 +179,7 @@ function addToCart() {
   top: 12px;
   left: 12px;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 4px 12px;
   border-radius: 9999px;
   pointer-events: none;
@@ -231,7 +231,7 @@ function addToCart() {
   gap: 0.15rem;
   margin-bottom: 0.65rem;
 }
-.out-of-stock { color: #ef4444; font-weight: 600; }
+.out-of-stock { color: #ef4444; font-weight: 500; }
 .arrival { color: #3b82f6; }
 
 /* Price */
@@ -278,7 +278,7 @@ function addToCart() {
   border-radius: 8px;
   padding: 0.45rem 0.85rem;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   display: flex;
   align-items: center;

@@ -280,13 +280,13 @@ async function placeOrder() {
 <style scoped>
 .page { min-height: 100vh; background: #f8fafc; }
 .container { max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
-.page-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; }
+.page-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; }
 .form-field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
-.form-field label { font-weight: 600; }
+.form-field label { font-weight: 500; }
 .form-row { display: flex; gap: 1rem; }
 .form-row .form-field { flex: 1; }
 .required { color: #e74c3c; margin-left: 2px; }
-.product-link { display: inline-block; line-height: 1.4; overflow-wrap: anywhere; color: #1a1a2e; font-weight: 500; text-decoration: none; }
+.product-link { display: inline-block; line-height: 1.4; overflow-wrap: anywhere; color: #1a1a2e; font-weight: 400; text-decoration: none; }
 .product-link:hover { color: #0f3460; text-decoration: underline; }
 :deep(.quantity-column) { text-align: center; white-space: nowrap; }
 :deep(.quantity-column .p-datatable-column-header-content) { justify-content: center; }
@@ -302,7 +302,7 @@ async function placeOrder() {
   border: 2px solid #e0e0e0;
   border-radius: 10px;
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 500;
   color: #666;
   background: white;
   transition: all 0.15s;
@@ -327,8 +327,8 @@ async function placeOrder() {
   font-size: 0.95rem;
   color: #555;
 }
-.total-display { font-size: 1.15rem; font-weight: 600; color: #1a1a2e; border-top: 1px solid #eee; padding-top: 0.5rem; margin-top: 0.25rem; }
-.total-display strong { color: #c0392b; font-size: 1.4rem; }
+.total-display { font-size: 1.15rem; font-weight: 500; color: #1a1a2e; border-top: 1px solid #eee; padding-top: 0.5rem; margin-top: 0.25rem; }
+.total-display strong { color: #c0392b; font-size: 1.4rem; font-weight: 800; }
 .countdown-hint { text-align: end; font-size: 0.85rem; color: #e67e22; }
 .actions { display: flex; justify-content: space-between; gap: 1rem; }
 .back-to-cart { padding-inline-start: 0; border-inline-start-width: 0; }
@@ -350,7 +350,7 @@ async function placeOrder() {
   padding: 0.75rem 1.5rem;
   font-size: 1rem;
 }
-.order-no-box code { font-size: 1.1rem; font-weight: 700; color: #2c3e50; user-select: all; }
+.order-no-box code { font-size: 1.1rem; font-weight: 600; color: #2c3e50; user-select: all; }
 .locked-price { font-size: 1.1rem; }
 .locked-price strong { color: #c0392b; font-size: 1.4rem; }
 .hint { color: #666; font-size: 0.9rem; }

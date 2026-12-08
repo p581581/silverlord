@@ -267,7 +267,7 @@ function addToCart() {
   top: 14px;
   left: 14px;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 5px 14px;
   border-radius: 20px;
   pointer-events: none;
@@ -291,7 +291,7 @@ function addToCart() {
 
 .stock-zero {
   color: #e74c3c;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .info-panel {
@@ -303,7 +303,7 @@ function addToCart() {
 .product-name {
   font-family: var(--site-type);
   font-size: 1.55rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
   margin: 0 0 0.75rem;
   color: #0f172a;

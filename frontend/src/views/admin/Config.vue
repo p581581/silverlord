@@ -323,7 +323,7 @@ async function testTelegram() {
 <style scoped>
 .page-title {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 1.5rem;
 }
 
@@ -337,7 +337,7 @@ async function testTelegram() {
 
 .section-title {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   margin-bottom: 1.25rem;
   display: flex;
   align-items: center;
@@ -352,7 +352,7 @@ async function testTelegram() {
 }
 
 .field label {
-  font-weight: 600;
+  font-weight: 500;
   font-size: 0.9rem;
 }
 
@@ -380,7 +380,7 @@ async function testTelegram() {
 
 .info-value {
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .info-value.active {
@@ -444,7 +444,7 @@ async function testTelegram() {
   border-radius: 999px;
   background: #f0f0f0;
   color: #999;
-  font-weight: 500;
+  font-weight: 400;
 }
 .priority-tag.active {
   background: var(--charcoal);
@@ -467,7 +467,7 @@ async function testTelegram() {
 }
 
 .optional {
-  font-weight: 400;
+  font-weight: 300;
   color: #999;
   font-size: 0.82rem;
 }

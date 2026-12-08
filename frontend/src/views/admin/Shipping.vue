@@ -118,7 +118,7 @@ async function save() {
 <style scoped>
 .page-title {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 1.5rem;
 }
 
@@ -132,7 +132,7 @@ async function save() {
 
 .section-title {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   margin-bottom: 1.5rem;
   display: flex;
   align-items: center;
@@ -168,7 +168,7 @@ async function save() {
 }
 
 .fee-label {
-  font-weight: 600;
+  font-weight: 500;
   font-size: 1rem;
 }
 
@@ -179,7 +179,7 @@ async function save() {
 }
 
 .currency {
-  font-weight: 600;
+  font-weight: 500;
   color: #666;
 }
 
@@ -193,7 +193,7 @@ async function save() {
 .fee-hint {
   font-size: 0.85rem;
   color: #27ae60;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .info-card {

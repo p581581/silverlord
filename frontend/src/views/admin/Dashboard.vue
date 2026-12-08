@@ -111,7 +111,7 @@ async function saveConfig() {
 <style scoped>
 .page-title {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 1.5rem;
 }
 
@@ -125,7 +125,7 @@ async function saveConfig() {
 
 .section-title {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   margin-bottom: 1.25rem;
   display: flex;
   align-items: center;
@@ -151,7 +151,7 @@ async function saveConfig() {
 
 .spot-value {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #1a1a2e;
 }
 
@@ -179,7 +179,7 @@ async function saveConfig() {
 }
 
 .field label {
-  font-weight: 600;
+  font-weight: 500;
   font-size: 0.9rem;
 }
 

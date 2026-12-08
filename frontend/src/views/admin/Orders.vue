@@ -412,7 +412,7 @@ onMounted(fetchOrders)
 </script>
 
 <style scoped>
-.page-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; }
+.page-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; }
 .search-bar {
   display: flex;
   gap: 0.75rem;
@@ -429,7 +429,7 @@ onMounted(fetchOrders)
   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 .order-no { font-size: 0.9rem; color: #2c3e50; }
-.price-tag { color: #c0392b; font-weight: 600; }
+.price-tag { color: #c0392b; font-weight: 500; }
 .action-btns { display: flex; gap: 0.25rem; align-items: center; }
 .detail-content { display: flex; flex-direction: column; gap: 0.75rem; }
 .detail-meta { display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.95rem; }

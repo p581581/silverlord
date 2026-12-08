@@ -22,6 +22,15 @@ body, button, input, select, textarea, code, pre, kbd, samp {
   font-family: var(--site-type);
 }
 
-.catalog-heading {
+body, button, input, select, textarea,
+.p-select .p-select-label, .p-select-list .p-select-option, .p-datatable-thead .p-datatable-header-cell {
+  font-weight: 300;
+}
+
+:where(h1, h2, h3, h4, h5, h6, th, b, strong) {
   font-weight: 600;
+}
+
+.catalog-heading {
+  font-weight: 500;
 }

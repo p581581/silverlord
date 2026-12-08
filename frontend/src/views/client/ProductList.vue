@@ -311,7 +311,7 @@ onUnmounted(() => {
   font-family: var(--site-type);
   font-size: clamp(1.3rem, 2.5vw, 1.75rem);
   font-style: italic;
-  font-weight: 500;
+  font-weight: 400;
   color: #0f172a;
   line-height: 1.55;
   margin: 0 0 1.5rem;
@@ -349,7 +349,7 @@ onUnmounted(() => {
 .stat-value {
   font-family: var(--site-type);
   font-size: 1.4rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0f172a;
   letter-spacing: 0.04em;
 }
@@ -416,7 +416,7 @@ onUnmounted(() => {
 }
 
 .price-badge-countdown {
-  font-weight: 700;
+  font-weight: 600;
   font-family: var(--site-type);
 }
 

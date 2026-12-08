@@ -151,7 +151,7 @@ async function submit() {
 
 .login-password :deep(.login-password-input::placeholder) {
   color: #111;
-  font-weight: 600;
+  font-weight: 500;
   opacity: 1;
 }
 

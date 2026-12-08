@@ -118,9 +118,9 @@ async function submit() {
   max-width: 480px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
-.page-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 1.5rem; }
+.page-title { font-size: 1.4rem; font-weight: 600; margin-bottom: 1.5rem; }
 .field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.25rem; }
-.field label { font-weight: 600; font-size: 0.9rem; }
+.field label { font-weight: 500; font-size: 0.9rem; }
 .field-hint { color: #999; font-size: 0.8rem; }
 .success-box {
   display: flex;
