@@ -201,6 +201,7 @@ onUnmounted(() => {
 }
 
 .hero-content {
+  --site-text-stroke: 0;
   position: relative;
   z-index: 1;
   display: flex;
@@ -262,7 +263,6 @@ onUnmounted(() => {
   font-size: 0.95rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  -webkit-text-stroke-width: 0.021em;
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
