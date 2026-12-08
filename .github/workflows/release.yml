@@ -38,14 +38,11 @@ jobs:
         with:
           go-version: '1.25' # 若你的 go.mod 版本更高，請同步調整此數字
 
-      - name: 6. 編譯 Go 單一執行檔並打包 ([3/3])
+      - name: 6. 檢查 Linux 正式版編譯 ([3/3])
         working-directory: ./backend
-        run: |
-          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -tags prod -ldflags="-s -w" -o silverlord .
-          tar -czvf ../release.tar.gz silverlord
+        run: CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -tags prod -ldflags="-s -w" -o /dev/null .
 
-      - name: 7. 建立 GitHub Release 並上傳檔案
+      - name: 7. 建立 GitHub Release 與版本說明
         uses: softprops/action-gh-release@v2
         with:
-          files: release.tar.gz
           generate_release_notes: true
