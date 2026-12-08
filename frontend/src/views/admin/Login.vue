@@ -86,7 +86,7 @@ async function submit() {
 <style scoped>
 .login-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+  background: var(--charcoal);
   display: flex;
   align-items: center;
   justify-content: center;

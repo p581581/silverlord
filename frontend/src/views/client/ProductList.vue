@@ -191,7 +191,7 @@ onUnmounted(() => {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, rgba(10, 14, 28, 0.92) 38%, rgba(10, 14, 28, 0.55) 70%, rgba(10, 14, 28, 0.35));
+  background: rgba(36, 36, 36, 0.4);
 }
 
 .hero-content {
@@ -399,7 +399,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: #0f172a;
+  background: var(--charcoal);
   color: white;
   padding: 0.4rem 0.9rem;
   border-radius: 9999px;

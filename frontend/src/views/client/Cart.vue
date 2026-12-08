@@ -349,7 +349,7 @@ function refreshCart() {
 
 /* Summary */
 .summary-card {
-  background: #0f172a;
+  background: var(--charcoal);
   color: white;
   border-radius: 1rem;
   padding: 1.75rem;
@@ -361,7 +361,7 @@ function refreshCart() {
   font-size: 1.1rem;
   font-weight: 700;
   padding-bottom: 1rem;
-  border-bottom: 1px solid #1e293b;
+  border-bottom: 1px solid var(--charcoal-800);
   margin-bottom: 1.25rem;
 }
 
@@ -387,7 +387,7 @@ function refreshCart() {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid var(--charcoal-800);
   padding-top: 1rem;
   margin-bottom: 1.5rem;
   font-size: 1rem;

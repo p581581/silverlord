@@ -66,10 +66,10 @@ const year = new Date().getFullYear()
 
 <style scoped>
 .footer {
-  background: #0f172a;
+  background: var(--charcoal);
   color: #94a3b8;
   padding: 3.5rem 0 0;
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid var(--charcoal-800);
   margin-top: auto;
 }
 
@@ -174,7 +174,7 @@ const year = new Date().getFullYear()
 
 /* Bottom bar */
 .footer-bottom {
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid var(--charcoal-800);
   padding: 1.5rem 0;
   text-align: center;
   font-size: 0.8rem;

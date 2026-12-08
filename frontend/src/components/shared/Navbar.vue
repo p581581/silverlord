@@ -56,7 +56,7 @@
     <!-- Drawer -->
     <Drawer v-model:visible="drawerOpen" position="right" class="nav-drawer"
       :aria-label="t('nav.menu')" :show-close-icon="false" @after-hide="menuButton?.focus()"
-      :pt="{ root: { style: 'width: min(10.5rem, 100vw); background: #0f172a; border: 0;' } }">
+      :pt="{ root: { style: 'width: min(10.5rem, 100vw); background: var(--charcoal); border: 0;' } }">
       <nav class="drawer-nav">
         <RouterLink to="/" class="drawer-link" :class="{ active: route.path === '/' }" autofocus @click="drawerOpen = false">
           <span class="drawer-link-content">
@@ -156,7 +156,7 @@ onMounted(() => {
   gap: 0 0.75rem;
   min-height: var(--storefront-header-height);
   padding: 0 clamp(0.75rem, 1.4vw, 1.5rem);
-  background: #0f172a;
+  background: var(--charcoal);
 }
 
 /* ── Ticker ── */
@@ -525,7 +525,7 @@ body:has(.nav-wrapper) {
 }
 
 .nav-drawer .p-drawer-content {
-  background: #0f172a;
+  background: var(--charcoal);
   padding: 0 0.875rem;
   display: flex;
   flex-direction: column;
@@ -557,8 +557,8 @@ body:has(.nav-wrapper) {
 
 /* locale select panel */
 .p-select-overlay {
-  --p-select-overlay-background: #1e293b;
-  --p-select-overlay-border-color: #334155;
+  --p-select-overlay-background: var(--charcoal);
+  --p-select-overlay-border-color: var(--charcoal-600);
   --p-select-overlay-color: #94a3b8;
   --p-select-option-color: #94a3b8;
   --p-select-option-focus-background: rgba(255, 255, 255, 0.08);

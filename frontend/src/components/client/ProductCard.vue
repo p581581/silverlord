@@ -270,7 +270,7 @@ function addToCart() {
   flex: 1 1 max-content;
   box-sizing: border-box;
   max-width: 100%;
-  background: #0f172a;
+  background: var(--charcoal);
   color: white;
   border: none;
   border-radius: 8px;
@@ -285,7 +285,7 @@ function addToCart() {
   gap: 0.4rem;
   transition: background 0.15s;
 }
-.add-btn:hover:not(:disabled) { background: #1e293b; }
+.add-btn:hover:not(:disabled) { background: var(--charcoal-800); }
 .add-btn:disabled { background: #94a3b8; cursor: not-allowed; }
 
 /* Countdown */

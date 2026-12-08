@@ -703,7 +703,7 @@ onMounted(fetchProducts)
   transition: all 0.15s;
 }
 .type-option:hover { border-color: #aaa; color: #333; }
-.type-option.active { border-color: #1a1a2e; background: #1a1a2e; color: white; }
+.type-option.active { border-color: var(--charcoal); background: var(--charcoal); color: white; }
 
 .stock-modal { display: flex; flex-direction: column; gap: 1rem; padding: 0.5rem 0; }
 .stock-product-name { font-weight: 600; font-size: 1rem; color: #1a1a2e; margin: 0; }
