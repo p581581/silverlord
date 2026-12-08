@@ -191,7 +191,13 @@ onUnmounted(() => {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(36, 36, 36, 0.4);
+  background: linear-gradient(
+    to bottom,
+    rgba(36, 36, 36, 0.48),
+    rgba(36, 36, 36, 0.72) 34%,
+    rgba(36, 36, 36, 0.72) 68%,
+    rgba(36, 36, 36, 0.48)
+  );
 }
 
 .hero-content {
