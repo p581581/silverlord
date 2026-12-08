@@ -1,0 +1,22 @@
+.language-select.p-select {
+  --p-select-background: transparent;
+  --p-select-border-color: transparent;
+  --p-select-hover-border-color: #475569;
+  --p-select-focus-border-color: #94a3b8;
+  --p-select-color: #e2e8f0;
+  --p-select-dropdown-color: #94a3b8;
+  --p-select-dropdown-width: 1.5rem;
+  --p-select-shadow: none;
+  font-size: 0.85rem;
+}
+
+.language-options.p-select-overlay {
+  --p-select-overlay-background: #0f172a;
+  --p-select-option-color: #e2e8f0;
+  --p-select-option-focus-background: #1e293b;
+  --p-select-option-focus-color: #fff;
+  --p-select-option-selected-background: #1e293b;
+  --p-select-option-selected-focus-background: #334155;
+  --p-select-option-selected-color: #f1f5f9;
+  --p-select-option-selected-focus-color: #fff;
+}

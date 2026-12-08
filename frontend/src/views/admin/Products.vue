@@ -8,7 +8,7 @@
           </template>
         </Column>
         <Column :header="t('admin.name')" field="name" style="min-width: 240px" />
-        <Column :header="t('admin.productType')">
+        <Column :header="t('admin.productTypeHeader')" class="product-spec-column">
           <template #body="{ data }">
             <Tag
               :value="data.product_type === 'pre_order' ? t('product.preOrder') : t('product.inStock')"
@@ -16,7 +16,7 @@
             />
           </template>
         </Column>
-        <Column :header="t('admin.stockQty')">
+        <Column :header="t('admin.stockQtyHeader')" class="product-spec-column">
           <template #body="{ data }">
             <span v-if="data.product_type === 'in_stock'">
               <span :class="data.stock_qty === 0 ? 'stock-zero' : ''">{{ data.stock_qty }}</span>
@@ -24,8 +24,8 @@
             <span v-else class="text-muted">—</span>
           </template>
         </Column>
-        <Column :header="t('admin.weight')">
-          <template #body="{ data }">{{ data.weight }} oz t</template>
+        <Column :header="t('admin.weightHeader')" class="product-spec-column">
+          <template #body="{ data }">{{ data.weight }} toz</template>
         </Column>
         <Column :header="t('admin.premiumPercent')">
           <template #body="{ data }">{{ data.premium_percent }}%</template>
@@ -38,7 +38,7 @@
             <span class="price-tag">NT$ {{ data.price?.toLocaleString() ?? '-' }}</span>
           </template>
         </Column>
-        <Column :header="t('admin.isActive')">
+        <Column :header="t('admin.isActive')" style="white-space: nowrap">
           <template #body="{ data }">
             <Tag
               :value="data.is_active ? t('admin.isActive') : t('product.outOfStock')"
@@ -158,7 +158,7 @@
         <div class="field-row">
           <div class="field">
             <label>{{ t('admin.weight') }} *</label>
-            <InputNumber v-model="form.weight" :min="0.001" :min-fraction-digits="3" suffix=" oz t" />
+            <InputNumber v-model="form.weight" :min="0.001" :min-fraction-digits="3" suffix=" toz" />
           </div>
           <div class="field">
             <label>{{ t('admin.laborCost') }}</label>
@@ -629,6 +629,9 @@ onMounted(fetchProducts)
 
 <style scoped>
 .products-page { margin-top: 3rem; }
+.section-card :deep(table) { -webkit-text-stroke: 0.03em currentColor; }
+.section-card :deep(.pi) { -webkit-text-stroke: 0; }
+.section-card :deep(.product-spec-column) { white-space: nowrap; }
 .section-card {
   background: white;
   border-radius: 12px;

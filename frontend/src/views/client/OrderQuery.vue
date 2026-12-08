@@ -90,7 +90,7 @@
                 </template>
               </Column>
               <Column :header="t('product.weight')" header-class="col-weight" body-class="col-weight">
-                <template #body="{ data }">{{ data.weight }} oz t</template>
+                <template #body="{ data }">{{ data.weight }} toz</template>
               </Column>
               <Column :header="t('cart.quantity')" field="quantity" />
               <Column :header="t('cart.unitPrice')">

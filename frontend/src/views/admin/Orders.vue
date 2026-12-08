@@ -165,7 +165,7 @@
         <DataTable :value="orderItems" class="mt-3" size="small">
           <Column :header="t('admin.name')" field="product_name" />
           <Column :header="t('product.weight')">
-            <template #body="{ data }">{{ data.weight }} oz t</template>
+            <template #body="{ data }">{{ data.weight }} toz</template>
           </Column>
           <Column :header="t('cart.quantity')" field="quantity" />
           <Column :header="t('cart.unitPrice')">

@@ -47,7 +47,7 @@
           <div class="meta-list">
             <div class="meta-row">
               <span class="meta-label">{{ t('product.weight') }}</span>
-              <span>{{ product.weight }} oz t</span>
+              <span>{{ product.weight }} toz</span>
             </div>
             <div v-if="product.product_type === 'in_stock'" class="meta-row">
               <span class="meta-label">{{ t('product.stockQty') }}</span>
@@ -353,7 +353,6 @@ function addToCart() {
   font-family: var(--site-thin);
   font-size: 2rem;
   font-weight: 100;
-  -webkit-text-stroke: 0.008em currentColor;
   color: #0f172a;
 }
 

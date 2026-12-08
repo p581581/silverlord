@@ -2,8 +2,8 @@
   <div class="login-page">
     <div class="login-card">
       <div class="login-header">
-        <img src="@/assets/img/logo.png" alt="Silver Lord" class="login-logo" />
-        <h1>Silver Lord</h1>
+        <img src="@/assets/img/logo.png" alt="" class="login-logo" />
+        <h1 class="brand-wordmark" lang="en">SILVER LORD</h1>
         <p>{{ t('admin.login') }}</p>
       </div>
 
@@ -115,8 +115,7 @@ async function submit() {
 
 .login-header h1 {
   font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.25;
+  -webkit-text-stroke: 0.013em currentColor;
   margin: 0.5rem 0 0;
 }
 
@@ -131,6 +130,13 @@ async function submit() {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.login-header p,
+.login-form :deep(.p-button-label),
+.login-password :deep(.login-password-input),
+.locale-row :deep(.p-select-label) {
+  -webkit-text-stroke: 0.03em currentColor;
 }
 
 .field {

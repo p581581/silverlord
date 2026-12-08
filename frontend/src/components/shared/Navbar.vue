@@ -8,12 +8,12 @@
           <span class="ticker-live-text">即時市場報價</span>
         </span>
         <span class="ticker-sep">|</span>
-        <span>
+        <span class="ticker-rate">
           XAG/USD：
           <b class="ticker-val">{{ xagUsd }}</b>
         </span>
         <span class="ticker-sep">|</span>
-        <span>
+        <span class="ticker-rate">
           USD/TWD：
           <b class="ticker-val">{{ usdTwd }}</b>
         </span>
@@ -22,7 +22,7 @@
 
     <RouterLink to="/" class="navbar-brand">
       <img src="@/assets/img/logo.png" alt="" class="brand-logo" />
-      <span class="brand-text storefront-titling" lang="en">SILVER LORD</span>
+      <span class="brand-text brand-wordmark" lang="en">SILVER LORD</span>
     </RouterLink>
 
     <nav class="navbar-links" :lang="locale">
@@ -241,11 +241,7 @@ onMounted(() => {
 }
 
 .brand-text {
-  position: relative;
-  top: 2px;
   font-size: 1.5rem;
-  letter-spacing: 0.13em;
-  line-height: 1.15;
   color: #f1f5f9;
 }
 
@@ -260,6 +256,7 @@ onMounted(() => {
 .nav-link {
   color: #94a3b8;
   font-size: 0.9rem;
+  line-height: 1.4;
   font-weight: 500;
   padding: 0.4rem 0.75rem;
   border-radius: 6px;
@@ -340,18 +337,6 @@ onMounted(() => {
 
 .drawer-language :deep(.p-select-label) {
   padding-inline-end: 0.25rem;
-}
-
-.language-select.p-select {
-  --p-select-background: transparent;
-  --p-select-border-color: transparent;
-  --p-select-hover-border-color: #475569;
-  --p-select-focus-border-color: #94a3b8;
-  --p-select-color: #e2e8f0;
-  --p-select-dropdown-color: #94a3b8;
-  --p-select-dropdown-width: 1.5rem;
-  --p-select-shadow: none;
-  font-size: 0.85rem;
 }
 
 /* ── 漢堡 ── */
@@ -510,6 +495,11 @@ onMounted(() => {
   }
 }
 
+@media (max-width: 640px) {
+  .ticker-live-text, .ticker-rate, .ticker-val { -webkit-text-stroke: 0.032em currentColor; }
+  .brand-text { -webkit-text-stroke: 0.013em currentColor; }
+}
+
 @media (max-width: 22rem) {
   .ticker-live-text { display: none; }
   .navbar-brand { gap: 0.35rem; }
@@ -528,14 +518,6 @@ body:has(.nav-wrapper) {
   body:has(.nav-wrapper) {
     --storefront-header-height: 4.5rem;
   }
-}
-
-.language-options.p-select-overlay {
-  --p-select-overlay-background: #0f172a;
-  --p-select-option-selected-background: #1e293b;
-  --p-select-option-selected-focus-background: #334155;
-  --p-select-option-selected-color: #f1f5f9;
-  --p-select-option-selected-focus-color: #fff;
 }
 
 .nav-drawer .p-drawer-header {
