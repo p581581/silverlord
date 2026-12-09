@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 428" width="428" height="428">
+  <rect width="428" height="428" fill="#191919"/>
+  <!-- Keep a solid square around the mark even when a client trims transparent pixels. -->
+  <g transform="translate(35.5 36)" fill="#f2f1ee" stroke="#f2f1ee" stroke-width="3.5" stroke-linejoin="round">
+    <defs>
+      <path id="side" d="M178.5 9Q129 55 61 83V251Q61 265 70 275Q106 316 158 339V145H96V156H147V328Q105 307 75 270Q68 262 68 251V88Q131 63 178.5 19Z"/>
+    </defs>
+    <use href="#side"/>
+    <use href="#side" transform="translate(357 0) scale(-1 1)"/>
+    <circle cx="96" cy="158" r="13"/>
+    <circle cx="261" cy="158" r="13"/>
+    <path d="M158 60H199V73H186V114H213V130H186V338L178.5 347 171 338V130H144V114H171V73H158Z"/>
+  </g>
+</svg>
