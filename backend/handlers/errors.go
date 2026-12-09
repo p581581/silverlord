@@ -33,6 +33,7 @@ const (
 	ErrOrderInvalidQty      ErrorCode = "ORDER_INVALID_QTY"
 	ErrOrderNotFound        ErrorCode = "ORDER_NOT_FOUND"
 	ErrOrderAlreadyReported ErrorCode = "ORDER_ALREADY_REPORTED"
+	ErrOrderInvalidRemit    ErrorCode = "ORDER_INVALID_REMIT"
 	ErrOrderInvalidStatus   ErrorCode = "ORDER_INVALID_STATUS"
 	ErrOrderCreateFailed    ErrorCode = "ORDER_CREATE_FAILED"
 

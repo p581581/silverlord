@@ -75,6 +75,7 @@ func main() {
 	// 訂單
 	admin.GET("/orders", handlers.AdminGetOrders)
 	admin.GET("/orders/:id", handlers.AdminGetOrderDetail)
+	admin.POST("/orders/:id/report-payment", handlers.AdminReportPayment)
 	admin.PATCH("/orders/:id/status", handlers.AdminUpdateOrderStatus)
 	admin.DELETE("/orders/:id", handlers.AdminDeleteOrder)
 

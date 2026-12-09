@@ -287,6 +287,21 @@ func AdminGetOrderDetail(c echo.Context) error {
 	return c.JSON(http.StatusOK, echo.Map{"order": order, "items": items})
 }
 
+// POST /api/admin/orders/:id/report-payment
+func AdminReportPayment(c echo.Context) error {
+	id, err := strconv.ParseInt(c.Param("id"), 10, 64)
+	if err != nil || id <= 0 {
+		return errBadRequest(c, ErrOrderNotFound, "invalid order id")
+	}
+	var req struct {
+		RemitInfo string `json:"remit_info"`
+	}
+	if err := c.Bind(&req); err != nil || !remitDigits.MatchString(req.RemitInfo) {
+		return errBadRequest(c, ErrOrderInvalidRemit, "remit_info must be five digits")
+	}
+	return recordPaymentReport(c, database.DB.ID(id), req.RemitInfo)
+}
+
 // PATCH /api/admin/orders/:id/status
 func AdminUpdateOrderStatus(c echo.Context) error {
 	id, _ := strconv.ParseInt(c.Param("id"), 10, 64)

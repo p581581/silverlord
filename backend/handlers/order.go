@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"regexp"
 	"strings"
 	"time"
 
@@ -286,28 +287,47 @@ func GetOrderStatus(c echo.Context) error {
 	})
 }
 
+var remitDigits = regexp.MustCompile(`^[0-9]{5}$`)
+
 // POST /api/v1/report-payment
 func ReportPayment(c echo.Context) error {
 	var req struct {
 		OrderNo   string `json:"order_no"`
 		RemitInfo string `json:"remit_info"`
 	}
-	if err := c.Bind(&req); err != nil || req.OrderNo == "" || req.RemitInfo == "" {
-		return errBadRequest(c, ErrOrderItemsRequired, "order_no and remit_info required")
+	if err := c.Bind(&req); err != nil || req.OrderNo == "" {
+		return errBadRequest(c, ErrOrderNotFound, "order_no required")
 	}
+	if !remitDigits.MatchString(req.RemitInfo) {
+		return errBadRequest(c, ErrOrderInvalidRemit, "remit_info must be five digits")
+	}
+	return recordPaymentReport(c, database.DB.Where("order_no = ?", req.OrderNo), req.RemitInfo)
+}
 
+func recordPaymentReport(c echo.Context, lookup *xorm.Session, remitInfo string) error {
 	var order models.Order
-	has, _ := database.DB.Where("order_no = ?", req.OrderNo).Get(&order)
+	has, err := lookup.Get(&order)
+	if err != nil {
+		return errInternal(c, "failed to load order")
+	}
 	if !has {
 		return errNotFound(c, ErrOrderNotFound, "order not found")
 	}
 	if order.Status != 0 {
-		return errConflict(c, ErrOrderAlreadyReported, "order already reported")
+		return errConflict(c, ErrOrderAlreadyReported, "order is no longer pending")
 	}
 
-	order.RemitInfo = req.RemitInfo
+	// A customer and an admin can report the same order at the same time.
+	order.RemitInfo = remitInfo
 	order.Status = 1
-	database.DB.ID(order.Id).Cols("remit_info", "status").Update(&order)
+	updated, err := database.DB.ID(order.Id).Where("status = ?", 0).
+		Cols("remit_info", "status").Update(&order)
+	if err != nil {
+		return errInternal(c, "failed to save payment report")
+	}
+	if updated == 0 {
+		return errConflict(c, ErrOrderAlreadyReported, "order is no longer pending")
+	}
 
 	var cfg models.SystemConfig
 	database.DB.ID(1).Get(&cfg)

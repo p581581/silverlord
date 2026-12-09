@@ -47,8 +47,18 @@
         <Column header="Email">
           <template #body="{ data }">{{ data.email || '—' }}</template>
         </Column>
-        <Column :header="t('admin.remitInfo')">
-          <template #body="{ data }">{{ data.remit_info || '—' }}</template>
+        <Column :header="t('admin.remitInfo')" header-style="white-space: nowrap">
+          <template #body="{ data }">
+            <div v-if="data.remit_info || data.status !== 0">{{ data.remit_info || '—' }}</div>
+            <Button
+              v-if="data.status === 0"
+              :label="t('admin.reportPayment')"
+              class="report-button"
+              size="small"
+              outlined
+              @click.stop="openReport(data)"
+            />
+          </template>
         </Column>
         <Column :header="t('admin.status')">
           <template #body="{ data }">
@@ -181,6 +191,13 @@
 
       <template #footer>
         <Button
+          v-if="selectedOrder?.status === 0"
+          :label="t('admin.reportPayment')"
+          icon="pi pi-send"
+          outlined
+          @click="openReport(selectedOrder)"
+        />
+        <Button
           v-if="selectedOrder?.status === 1"
           :label="t('admin.confirmOrder')"
           icon="pi pi-check"
@@ -229,12 +246,54 @@
       </template>
     </Dialog>
 
+    <Dialog
+      :visible="!!reportOrder"
+      :header="t('admin.reportPayment')"
+      :style="{ width: '24rem', maxWidth: 'calc(100vw - 2rem)' }"
+      modal
+      :draggable="false"
+      :closable="!reporting"
+      :close-on-escape="!reporting"
+      @update:visible="reportOrder = null"
+    >
+      <form v-if="reportOrder" class="report-form" @submit.prevent="submitReport">
+        <dl class="report-order">
+          <dt>{{ t('admin.orderNo') }}</dt>
+          <dd>{{ reportOrder.order_no }}</dd>
+          <dt>{{ t('admin.totalLockedPrice') }}</dt>
+          <dd>NT$ {{ reportOrder.total_locked_price.toLocaleString() }}</dd>
+        </dl>
+        <label for="remit-digits">{{ t('admin.remitInfo') }}</label>
+        <InputText
+          id="remit-digits"
+          v-model="remitDigits"
+          inputmode="numeric"
+          autocomplete="off"
+          pattern="[0-9]{5}"
+          :placeholder="t('payment.remitPlaceholder')"
+          :disabled="reporting"
+          :invalid="!!remitDigits && !validDigits"
+          autofocus
+          required
+        />
+        <small v-if="remitDigits && !validDigits" class="report-error" role="alert">
+          {{ t('errors.ORDER_INVALID_REMIT') }}
+        </small>
+        <div class="report-actions">
+          <Button type="button" :label="t('admin.cancel')" severity="secondary" text
+            :disabled="reporting" @click="reportOrder = null" />
+          <Button type="submit" :label="t('payment.submit')" icon="pi pi-send"
+            :disabled="!validDigits || reporting" :loading="reporting" />
+        </div>
+      </form>
+    </Dialog>
+
     <ConfirmDialog />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'primevue/usetoast'
 import { useConfirm } from 'primevue/useconfirm'
@@ -257,6 +316,18 @@ const loading = ref(false)
 const detailVisible = ref(false)
 const selectedOrder = ref<any>(null)
 const orderItems = ref<any[]>([])
+
+interface ReportOrder {
+  id: number
+  order_no: string
+  total_locked_price: number
+  status: number
+}
+
+const reportOrder = ref<ReportOrder | null>(null)
+const remitDigits = ref('')
+const validDigits = computed(() => /^[0-9]{5}$/.test(remitDigits.value))
+const reporting = ref(false)
 
 const searchQ = ref('')
 const searchStatus = ref<number | null>(null)
@@ -292,12 +363,50 @@ function resetSearch() {
 async function openDetail(event: any) {
   const order = event.data
   selectedOrder.value = order
+  orderItems.value = []
   detailVisible.value = true
   try {
     const res = await api.get(`/api/admin/orders/${order.id}`)
+    if (!detailVisible.value || selectedOrder.value?.id !== order.id) return
     selectedOrder.value = res.data.order
     orderItems.value = res.data.items
   } catch {}
+}
+
+function openReport(order: ReportOrder) {
+  if (order.status !== 0 || reporting.value) return
+  remitDigits.value = ''
+  reportOrder.value = order
+}
+
+async function submitReport() {
+  const order = reportOrder.value
+  if (!order || !validDigits.value || reporting.value) return
+
+  reporting.value = true
+  try {
+    await api.post(`/api/admin/orders/${order.id}/report-payment`, { remit_info: remitDigits.value })
+    const row = orders.value.find(item => item.id === order.id)
+    if (row) {
+      row.remit_info = remitDigits.value
+      row.status = 1
+    }
+    toast.add({ severity: 'success', summary: t('admin.paymentReported'), detail: order.order_no, life: 3000 })
+  } catch (err: any) {
+    const status = err.response?.status
+    toast.add({ severity: 'error', summary: t('admin.reportPayment'), detail: err.userMessage, life: 4000 })
+    if (status !== 404 && status !== 409) return
+  } finally {
+    reporting.value = false
+  }
+
+  reportOrder.value = null
+  detailVisible.value = false
+  try {
+    await fetchOrders()
+  } catch (err: any) {
+    toast.add({ severity: 'error', summary: t('admin.orders'), detail: err.userMessage, life: 4000 })
+  }
 }
 
 async function confirmPayment(order: any) {
@@ -431,6 +540,21 @@ onMounted(fetchOrders)
 .order-no { font-size: 0.9rem; color: #2c3e50; }
 .price-tag { color: #c0392b; font-weight: var(--weight-price); }
 .action-btns { display: flex; gap: 0.25rem; align-items: center; }
+.price-tag, .report-button, .action-btns, .section-card :deep(.p-tag) { white-space: nowrap; }
+.report-form { display: grid; gap: 0.5rem; }
+.report-order {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0 0 0.75rem;
+  padding: 0.875rem;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+.report-order dt { color: #64748b; }
+.report-order dd { margin: 0; text-align: end; font-weight: var(--weight-bold); }
+.report-error { color: #b91c1c; }
+.report-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.75rem; }
 .detail-content { display: flex; flex-direction: column; gap: 0.75rem; }
 .detail-meta { display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.95rem; }
 :deep(.row-notified) { background: #fff8e1 !important; }
