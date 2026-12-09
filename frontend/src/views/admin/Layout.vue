@@ -3,7 +3,7 @@
     <!-- 側邊欄 -->
     <aside class="sidebar">
       <div class="sidebar-brand">
-        <img src="@/assets/img/logo.png" alt="" class="sidebar-logo" />
+        <img src="@/assets/img/silverlord-mark.svg" alt="" class="sidebar-logo" />
         <span class="sidebar-brand-text brand-wordmark" lang="en">SILVER LORD</span>
       </div>
 

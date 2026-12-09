@@ -6,6 +6,14 @@
   font-display: swap;
 }
 
+/* Keep the original logo slot while trimming only the square icon's side padding. */
+.brand-logo,
+.sidebar-logo,
+.login-logo {
+  aspect-ratio: 289 / 357;
+  object-fit: cover;
+}
+
 .storefront-titling,
 .brand-wordmark {
   font-family: 'Silver Lord Titling', 'Helvetica Neue', sans-serif;

@@ -21,7 +21,7 @@
     </div>
 
     <RouterLink to="/" class="navbar-brand">
-      <img src="@/assets/img/logo.png" alt="" class="brand-logo" />
+      <img src="@/assets/img/silverlord-mark.svg" alt="" class="brand-logo" />
       <span class="brand-text brand-wordmark" lang="en">SILVER LORD</span>
     </RouterLink>
 

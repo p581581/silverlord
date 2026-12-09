@@ -2,7 +2,7 @@
   <div class="login-page">
     <div class="login-card">
       <div class="login-header">
-        <img src="@/assets/img/logo.png" alt="" class="login-logo" />
+        <img src="@/assets/img/silverlord-mark.svg" alt="" class="login-logo" />
         <h1 class="brand-wordmark" lang="en">SILVER LORD</h1>
         <p>{{ t('admin.login') }}</p>
       </div>
