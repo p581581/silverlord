@@ -463,8 +463,10 @@ onMounted(() => {
 
 @media (max-width: 60rem) {
   .nav-wrapper {
-    grid-template-areas: "quotes quotes quotes" ". brand links";
-    grid-template-rows: 1.5rem 3rem;
+    --brand-row-height: 3rem;
+    grid-template-areas: ". brand links" "quotes quotes quotes";
+    grid-template-rows: var(--brand-row-height) 1.5rem;
+    background: linear-gradient(to bottom, #151515 var(--brand-row-height), var(--charcoal) var(--brand-row-height));
     gap: 0;
     padding: 0 0.5rem;
   }
