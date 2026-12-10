@@ -67,7 +67,7 @@ const year = new Date().getFullYear()
 .footer {
   background: var(--charcoal);
   color: #fff;
-  padding: 3.5rem 0 0;
+  padding: 2rem 0 0;
   border-top: 1px solid var(--charcoal-800);
   margin-top: auto;
 }
@@ -82,7 +82,7 @@ const year = new Date().getFullYear()
   display: grid;
   grid-template-columns: minmax(min-content, 1fr) minmax(min-content, 1.1fr) minmax(0, 1fr);
   column-gap: min(2.5rem, 3vw);
-  padding-bottom: 3rem;
+  padding-bottom: 2rem;
 }
 
 .footer-col {
@@ -168,7 +168,7 @@ const year = new Date().getFullYear()
 /* Bottom bar */
 .footer-bottom {
   border-top: 1px solid var(--charcoal-800);
-  padding: 1.5rem 0;
+  padding: 1rem 0;
   text-align: center;
   font-size: 0.8rem;
 }
