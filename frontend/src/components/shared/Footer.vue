@@ -30,9 +30,9 @@
             <i class="pi pi-shield" /> 訂購須知
           </h3>
           <ul class="notice-list">
-            <li>貴金屬商品價格隨國際盤價波動，以結帳當下系統顯示為準。</li>
+            <li class="notice-single-line">貴金屬商品價格隨國際盤價波動，以結帳當下系統顯示為準。</li>
             <li>請於下單後 48 小時內完成匯款，逾期將自動取消訂單。款項確認後，2個工作天內寄出。</li>
-            <li>實體貴金屬商品依消保法<strong>不適用七天鑑賞期</strong>，售出概不退換。</li>
+            <li class="notice-single-line">實體貴金屬商品依消保法<strong>不適用七天鑑賞期</strong>，售出概不退換。</li>
           </ul>
         </div>
 
@@ -80,8 +80,8 @@ const year = new Date().getFullYear()
 
 .footer-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.5rem;
+  grid-template-columns: minmax(min-content, 1fr) minmax(min-content, 1.1fr) minmax(0, 1fr);
+  column-gap: min(2.5rem, 3vw);
   padding-bottom: 3rem;
 }
 
@@ -134,6 +134,10 @@ const year = new Date().getFullYear()
   padding-left: 1.2rem;
 }
 
+.notice-single-line {
+  white-space: nowrap;
+}
+
 /* LINE */
 .footer-desc {
   margin: 0 0 1.25rem;
@@ -169,10 +173,25 @@ const year = new Date().getFullYear()
   font-size: 0.8rem;
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 56rem) {
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
+  }
+
+  .notice-list {
+    container-type: inline-size;
+  }
+
+  .notice-list > li {
+    /* Fit the two 27-character notices to the available space after the bullet. */
+    font-size: min(1em, 3.65cqi);
+  }
+}
+
+@media (max-width: 28rem) {
+  .footer-inner {
+    padding-inline: 0.75rem;
   }
 }
 </style>
