@@ -11,7 +11,7 @@
           <ul class="footer-list">
             <li>
               <i class="pi pi-phone footer-icon" />
-              <span>客服專線：0927-066-022<br />（週一至週五 09:00–18:00）</span>
+              <span>客服專線：0927-066-022<br />週一至週五 09:00–18:00</span>
             </li>
             <li>
               <i class="pi pi-envelope footer-icon" />
