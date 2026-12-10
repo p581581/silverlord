@@ -11,7 +11,7 @@
           <ul class="footer-list">
             <li>
               <i class="pi pi-phone footer-icon" />
-              <span>客服專線：0927-066-022<br /><span class="muted">（週一至週五 09:00–18:00）</span></span>
+              <span>客服專線：0927-066-022<br />（週一至週五 09:00–18:00）</span>
             </li>
             <li>
               <i class="pi pi-envelope footer-icon" />
@@ -31,9 +31,8 @@
           </h3>
           <ul class="notice-list">
             <li>貴金屬商品價格隨國際盤價波動，以結帳當下系統顯示為準。</li>
-            <li>完成下單後請於 48 小時內完成匯款，逾期將自動取消訂單。</li>
-            <li>實體貴金屬商品依消保法<span class="red">不適用七天鑑賞期</span>，售出概不退換。</li>
-            <li>款項確認後 2 個工作天內物流寄出。</li>
+            <li>請於下單後 48 小時內完成匯款，逾期將自動取消訂單。款項確認後，我們會在 2 個工作天內寄出商品。</li>
+            <li>實體貴金屬商品依消保法<strong>不適用七天鑑賞期</strong>，售出概不退換。</li>
           </ul>
         </div>
 
@@ -67,7 +66,7 @@ const year = new Date().getFullYear()
 <style scoped>
 .footer {
   background: var(--charcoal);
-  color: #94a3b8;
+  color: #fff;
   padding: 3.5rem 0 0;
   border-top: 1px solid var(--charcoal-800);
   margin-top: auto;
@@ -81,33 +80,42 @@ const year = new Date().getFullYear()
 
 .footer-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.5rem;
   padding-bottom: 3rem;
 }
 
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
 .footer-heading {
   font-family: var(--site-type);
-  color: #f1f5f9;
   font-size: 1.05rem;
   font-weight: var(--weight-semibold);
   letter-spacing: 0.04em;
-  margin-bottom: 1.25rem;
+  margin: 0 0 1.25rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-/* 聯絡 */
+.footer-list,
+.notice-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+}
+
 .footer-list {
   list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  font-size: 0.85rem;
-  line-height: 1.6;
 }
 
 .footer-list li {
@@ -121,43 +129,24 @@ const year = new Date().getFullYear()
   flex-shrink: 0;
 }
 
-.muted {
-  color: #475569;
-  font-size: 0.8rem;
-}
-
-/* 須知 */
 .notice-list {
   list-style: disc;
   padding-left: 1.2rem;
-  margin: 0;
-  font-family: var(--site-type);
-  font-size: 0.95rem;
-  line-height: 1.9;
-  color: #64748b;
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-
-.red {
-  color: #f87171;
-  font-weight: var(--weight-semibold);
 }
 
 /* LINE */
 .footer-desc {
-  font-size: 0.85rem;
-  line-height: 1.7;
-  margin-bottom: 1.25rem;
+  margin: 0 0 1.25rem;
 }
 
 .line-btn {
   display: inline-flex;
+  align-self: flex-start;
+  margin-top: auto;
   align-items: center;
   gap: 0.5rem;
   background: #06C755;
-  color: white;
+  color: inherit;
   font-family: var(--site-type);
   font-weight: 100;
   font-size: 0.9rem;
@@ -178,6 +167,12 @@ const year = new Date().getFullYear()
   padding: 1.5rem 0;
   text-align: center;
   font-size: 0.8rem;
-  color: #475569;
+}
+
+@media (max-width: 48rem) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
 }
 </style>
