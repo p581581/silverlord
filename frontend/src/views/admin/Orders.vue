@@ -541,10 +541,19 @@ onMounted(fetchOrders)
 .price-tag { color: #c0392b; font-weight: var(--weight-price); }
 .action-btns { display: flex; gap: 0.25rem; align-items: center; }
 .price-tag, .report-button, .action-btns, .section-card :deep(.p-tag) { white-space: nowrap; }
-.report-form { display: grid; gap: 0.5rem; }
+.report-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.report-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
 .report-order {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 0.5rem 1rem;
   margin: 0 0 0.75rem;
   padding: 0.875rem;
@@ -552,9 +561,9 @@ onMounted(fetchOrders)
   background: #f8fafc;
 }
 .report-order dt { color: #64748b; }
-.report-order dd { margin: 0; text-align: end; font-weight: var(--weight-bold); }
+.report-order dd { margin: 0; text-align: end; overflow-wrap: anywhere; font-weight: var(--weight-bold); }
 .report-error { color: #b91c1c; }
-.report-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.75rem; }
+.report-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-top: 0.75rem; }
 .detail-content { display: flex; flex-direction: column; gap: 0.75rem; }
 .detail-meta { display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.95rem; }
 :deep(.row-notified) { background: #fff8e1 !important; }
